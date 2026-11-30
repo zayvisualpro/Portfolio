@@ -2,75 +2,138 @@
 
 @theme {
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-  
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
   --color-background: #0B0C0E;
-  --color-surface: #131519;
-  --color-surface-hover: #1A1D23;
+  --color-surface: #12141A;
+  --color-surface-elevated: #171A22;
   --color-accent: #E03A3A;
+  --color-accent-bright: #FF4D4D;
   --color-accent-dark: #B92626;
   --color-text-main: #EDEDED;
   --color-text-muted: #8F94A0;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    background-color: var(--color-background);
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-text-main);
     font-family: var(--font-sans);
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Custom Cinema Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-/* Film grain effect */
+::-webkit-scrollbar-track {
+  background: #08090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 58, 58, 0.65);
+}
+
+/* Subtle 35mm Analog Film Grain Overlay */
 .film-grain {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 999;
-  opacity: 0.038;
+  z-index: 900;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Cinematic Ken Burns slow zoom */
-@keyframes kenburns {
+/* Editorial Studio Grid Background */
+.studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Specular Studio Card Surface */
+.studio-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(22, 25, 33, 0.92) 0%, rgba(14, 16, 21, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 50px -20px rgba(0, 0, 0, 0.75);
+}
+
+.studio-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    rgba(224, 58, 58, 0.32),
+    rgba(255, 255, 255, 0.06) 40%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.studio-card:hover::before {
+  opacity: 1;
+}
+
+/* NLE Playhead pentagonal head */
+.clip-playhead {
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+/* Steady cinematic crimson highlight without any flickering */
+.neon-steady {
+  color: #FF5555;
+  text-shadow:
+    0 0 16px rgba(255, 77, 77, 0.45),
+    0 0 42px rgba(224, 58, 58, 0.28);
+  display: inline-block;
+}
+
+/* Shimmer sweep for preloader accent line */
+@keyframes shimmer {
   0% {
-    transform: scale(1.02) translate(0, 0);
-  }
-  50% {
-    transform: scale(1.08) translate(-1%, -1%);
+    transform: translateX(-100%);
   }
   100% {
-    transform: scale(1.02) translate(0, 0);
+    transform: translateX(100%);
   }
 }
 
-.animate-kenburns {
-  animation: kenburns 24s ease-in-out infinite alternate;
+.animate-shimmer {
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
-/* Float animation */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Card appearance animation for tabs & dynamic elements */
+/* Smooth Modal & Card Appearances */
 @keyframes cardAppear {
   from {
     opacity: 0;
@@ -86,41 +149,29 @@ html {
   animation: cardAppear 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Shimmer animation */
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
   }
-  100% {
-    transform: translateX(100%);
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
-.animate-shimmer {
-  animation: shimmer 2s ease-in-out infinite;
+.animate-modal-in {
+  animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Steady cinematic neon glow without flickering */
-.neon-broken {
-  color: #FF4D4D;
-  text-shadow:
-    0 0 8px rgba(255, 77, 77, 0.9),
-    0 0 22px rgba(239, 68, 68, 0.75),
-    0 0 45px rgba(224, 58, 58, 0.55),
-    0 0 75px rgba(224, 58, 58, 0.35);
-  display: inline-block;
-}
-
-/* Glowing text */
-.cinematic-glow {
-  text-shadow: 0 0 35px rgba(224, 58, 58, 0.45);
-}
-
-/* Custom Scroll reveal styling for static sections */
+/* Scroll Reveal */
 .reveal-init {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
 .reveal-active {
@@ -150,15 +201,28 @@ html {
 .animate-marquee-left {
   display: flex !important;
   width: max-content !important;
-  animation: marqueeLeft 55s linear infinite !important;
+  animation: marqueeLeft 58s linear infinite !important;
   will-change: transform;
 }
 
 .animate-marquee-right {
   display: flex !important;
   width: max-content !important;
-  animation: marqueeRight 62s linear infinite !important;
+  animation: marqueeRight 66s linear infinite !important;
   will-change: transform;
 }
 
+/* Pause filmstrip subtly on reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-shimmer {
+    animation: none !important;
+  }
 
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

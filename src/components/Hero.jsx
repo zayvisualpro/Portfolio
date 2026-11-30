@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
+import {
+  Play,
+  Download,
+  GraduationCap,
+  Calendar,
+  MapPin,
+  FileCheck,
+  ChevronDown,
+  ArrowUpRight,
+  Eye,
+} from 'lucide-react';
+import { PROFILE, PROJECTS_DATA } from '../data/portfolioData';
 
-const Hero = () => {
+const Hero = ({ onOpenShowreel, onOpenCv }) => {
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
 
   const handleMouseMove = (e) => {
@@ -10,151 +22,67 @@ const Hero = () => {
     setMousePos({ x, y });
   };
 
-  // Parallax displacement based on cursor position (-20px to +20px)
-  const parallaxX = (mousePos.x - 0.5) * -35;
-  const parallaxY = (mousePos.y - 0.5) * -35;
+  const parallaxX = (mousePos.x - 0.5) * -28;
+  const parallaxY = (mousePos.y - 0.5) * -28;
 
-  // Project items for the background filmstrip marquee
-  const heroProjectsRow1 = [
-    {
-      id: 1,
-      title: "SHOWREEL 2026",
-      code: "REEL_01",
-      tag: "Showreel",
-      img: `${import.meta.env.BASE_URL}thumbnails/video1.jpg`,
-      timecode: "00:00:24:12"
-    },
-    {
-      id: 2,
-      title: "Les Extraterriens",
-      code: "MEDIA_02",
-      tag: "Interview / Podcast",
-      img: `${import.meta.env.BASE_URL}thumbnails/video6.jpg`,
-      timecode: "00:14:08:00"
-    },
-    {
-      id: 3,
-      title: "Composer sa Musique",
-      code: "YT_03",
-      tag: "Vidéo YouTube",
-      img: `${import.meta.env.BASE_URL}thumbnails/video5.jpg`,
-      timecode: "00:08:32:15"
-    },
-    {
-      id: 4,
-      title: "Pourquoi pas sur Mars ?",
-      code: "MOTION_04",
-      tag: "Motion Design",
-      img: `${import.meta.env.BASE_URL}thumbnails/video2.jpg`,
-      timecode: "00:01:45:00"
-    },
-    {
-      id: 5,
-      title: "E-Commerce",
-      code: "SHORT_05",
-      tag: "Short 9:16",
-      img: `${import.meta.env.BASE_URL}thumbnails/video3.jpg`,
-      timecode: "00:00:58:20"
-    },
-    {
-      id: 6,
-      title: "Évolution Jeu Indé",
-      code: "STREAM_06",
-      tag: "Best-Of Gaming",
-      img: `${import.meta.env.BASE_URL}thumbnails/video4.jpg`,
-      timecode: "00:11:15:08"
-    }
+  const row1 = PROJECTS_DATA;
+  const row2 = [
+    PROJECTS_DATA[3],
+    PROJECTS_DATA[0],
+    PROJECTS_DATA[5],
+    PROJECTS_DATA[1],
+    PROJECTS_DATA[4],
+    PROJECTS_DATA[2],
   ];
 
-  const heroProjectsRow2 = [
-    {
-      id: 4,
-      title: "Pourquoi pas sur Mars ?",
-      code: "MOTION_04",
-      tag: "Motion Design",
-      img: `${import.meta.env.BASE_URL}thumbnails/video2.jpg`,
-      timecode: "00:01:45:00"
-    },
-    {
-      id: 1,
-      title: "SHOWREEL 2026",
-      code: "REEL_01",
-      tag: "Showreel",
-      img: `${import.meta.env.BASE_URL}thumbnails/video1.jpg`,
-      timecode: "00:00:24:12"
-    },
-    {
-      id: 6,
-      title: "Évolution Jeu Indé",
-      code: "STREAM_06",
-      tag: "Best-Of Gaming",
-      img: `${import.meta.env.BASE_URL}thumbnails/video4.jpg`,
-      timecode: "00:11:15:08"
-    },
-    {
-      id: 2,
-      title: "Les Extraterriens",
-      code: "MEDIA_02",
-      tag: "Interview / Podcast",
-      img: `${import.meta.env.BASE_URL}thumbnails/video6.jpg`,
-      timecode: "00:14:08:00"
-    },
-    {
-      id: 5,
-      title: "E-Commerce",
-      code: "SHORT_05",
-      tag: "Short 9:16",
-      img: `${import.meta.env.BASE_URL}thumbnails/video3.jpg`,
-      timecode: "00:00:58:20"
-    },
-    {
-      id: 3,
-      title: "Composer sa Musique",
-      code: "YT_03",
-      tag: "Vidéo YouTube",
-      img: `${import.meta.env.BASE_URL}thumbnails/video5.jpg`,
-      timecode: "00:08:32:15"
-    }
+  const keyFacts = [
+    { icon: GraduationCap, label: "Paris'Com Sup", highlight: true },
+    { icon: Calendar, label: '2j École / 3j Entreprise', highlight: true },
+    { icon: MapPin, label: 'Île-de-France (78 / Paris)' },
+    { icon: FileCheck, label: 'Apprentissage / Pro' },
   ];
 
   return (
-    <section 
-      id="home" 
+    <section
+      id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-[#0B0C0E] py-24 sm:py-32"
+      className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-[#0B0C0E] pt-28 pb-16 sm:pt-36 sm:pb-20"
     >
-      {/* Dynamic Projects Marquee Background with Cursor-driven Parallax */}
-      <div 
-        className="absolute inset-[-60px] sm:inset-[-100px] pointer-events-none overflow-hidden transition-transform duration-300 ease-out will-change-transform z-0 flex flex-col justify-center gap-6 sm:gap-8 opacity-80"
-        style={{ 
-          transform: `translate3d(${parallaxX}px, ${parallaxY}px, 0) scale(1.04) rotate(-1.5deg)`
+      {/* Dynamic Dual-Track Projects Marquee Background with Cursor Parallax */}
+      <div
+        className="absolute inset-[-60px] sm:inset-[-100px] pointer-events-none overflow-hidden transition-transform duration-300 ease-out will-change-transform z-0 flex flex-col justify-center gap-6 sm:gap-8 opacity-75"
+        style={{
+          transform: `translate3d(${parallaxX}px, ${parallaxY}px, 0) scale(1.04) rotate(-1.5deg)`,
         }}
       >
         {/* Track 1: Scrolling Left */}
         <div className="relative flex overflow-hidden">
           <div className="animate-marquee-left flex gap-5 sm:gap-6 shrink-0 items-center">
-            {[...heroProjectsRow1, ...heroProjectsRow1, ...heroProjectsRow1].map((p, idx) => (
-              <div 
+            {[...row1, ...row1, ...row1].map((p, idx) => (
+              <div
                 key={`row1-${idx}`}
-                className="w-72 sm:w-84 md:w-96 aspect-video rounded-2xl overflow-hidden border border-white/20 bg-[#121419] shadow-2xl relative shrink-0"
+                className="w-72 sm:w-80 md:w-96 aspect-video rounded-2xl overflow-hidden border border-white/15 bg-[#121419] shadow-2xl relative shrink-0"
               >
-                <img 
-                  src={p.img} 
-                  alt={p.title} 
-                  className="w-full h-full object-cover filter brightness-100 contrast-105"
+                <img
+                  src={p.thumbnail}
+                  alt={p.shortTitle}
+                  className="w-full h-full object-cover brightness-95 contrast-105"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-                {/* Meta overlays */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white/90">
-                  <span className="w-2 h-2 rounded-full bg-[#E03A3A] animate-pulse"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E03A3A]" />
                   <span className="font-semibold">{p.code}</span>
-                  <span className="text-white/40">•</span>
-                  <span>{p.timecode}</span>
+                  <span className="text-white/35">•</span>
+                  <span className="text-white/75">{p.timecode}</span>
                 </div>
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white/90">
-                  <span className="font-serif italic text-sm sm:text-base text-white truncate max-w-[70%] drop-shadow-md">{p.title}</span>
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#E03A3A]/30 border border-[#E03A3A]/40 text-white font-mono">{p.tag}</span>
+                  <span className="font-serif italic text-sm sm:text-base text-white truncate max-w-[68%] drop-shadow-md">
+                    {p.shortTitle}
+                  </span>
+                  <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#E03A3A]/30 border border-[#E03A3A]/40 text-white font-mono">
+                    {p.tag}
+                  </span>
                 </div>
               </div>
             ))}
@@ -164,28 +92,31 @@ const Hero = () => {
         {/* Track 2: Scrolling Right */}
         <div className="relative flex overflow-hidden">
           <div className="animate-marquee-right flex gap-5 sm:gap-6 shrink-0 items-center">
-            {[...heroProjectsRow2, ...heroProjectsRow2, ...heroProjectsRow2].map((p, idx) => (
-              <div 
+            {[...row2, ...row2, ...row2].map((p, idx) => (
+              <div
                 key={`row2-${idx}`}
-                className="w-72 sm:w-84 md:w-96 aspect-video rounded-2xl overflow-hidden border border-white/20 bg-[#121419] shadow-2xl relative shrink-0"
+                className="w-72 sm:w-80 md:w-96 aspect-video rounded-2xl overflow-hidden border border-white/15 bg-[#121419] shadow-2xl relative shrink-0"
               >
-                <img 
-                  src={p.img} 
-                  alt={p.title} 
-                  className="w-full h-full object-cover filter brightness-100 contrast-105"
+                <img
+                  src={p.thumbnail}
+                  alt={p.shortTitle}
+                  className="w-full h-full object-cover brightness-95 contrast-105"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-                {/* Meta overlays */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white/90">
-                  <span className="w-2 h-2 rounded-full bg-[#E03A3A] animate-pulse"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E03A3A]" />
                   <span className="font-semibold">{p.code}</span>
-                  <span className="text-white/40">•</span>
-                  <span>{p.timecode}</span>
+                  <span className="text-white/35">•</span>
+                  <span className="text-white/75">{p.timecode}</span>
                 </div>
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white/90">
-                  <span className="font-serif italic text-sm sm:text-base text-white truncate max-w-[70%] drop-shadow-md">{p.title}</span>
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 border border-white/15 text-white/90 font-mono">{p.tag}</span>
+                  <span className="font-serif italic text-sm sm:text-base text-white truncate max-w-[68%] drop-shadow-md">
+                    {p.shortTitle}
+                  </span>
+                  <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 border border-white/15 text-white/90 font-mono">
+                    {p.tag}
+                  </span>
                 </div>
               </div>
             ))}
@@ -193,135 +124,130 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Smooth top and bottom edge blend into background */}
-      <div className="absolute top-0 left-0 right-0 h-24 sm:h-32 bg-gradient-to-b from-[#0B0C0E] to-transparent pointer-events-none z-1"></div>
-      <div className="absolute bottom-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-t from-[#0B0C0E] to-transparent pointer-events-none z-1"></div>
+      {/* Cinema Vignette & Smooth Edge Blends */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,12,14,0.42)_0%,rgba(11,12,14,0.88)_100%)] pointer-events-none z-[1]" />
+      <div className="absolute top-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-b from-[#0B0C0E] to-transparent pointer-events-none z-[1]" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 sm:h-40 bg-gradient-to-t from-[#0B0C0E] to-transparent pointer-events-none z-[1]" />
 
-      {/* Interactive Cursor Spotlight / Projector Beam */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-1 transition-opacity duration-300"
+      {/* Subtle Interactive Projector Spotlight */}
+      <div
+        className="absolute inset-0 pointer-events-none z-[2] transition-opacity duration-300"
         style={{
-          background: `radial-gradient(750px circle at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(224, 58, 58, 0.16), rgba(255, 255, 255, 0.03) 30%, transparent 65%)`
+          background: `radial-gradient(680px circle at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(224, 58, 58, 0.14), rgba(255, 255, 255, 0.02) 32%, transparent 65%)`,
         }}
-      ></div>
+      />
 
-      {/* Ambient Moving Glow Light following cursor */}
-      <div 
-        className="absolute pointer-events-none z-1 rounded-full blur-[120px] bg-[#E03A3A]/20 w-[440px] h-[440px] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out"
-        style={{
-          left: `${mousePos.x * 100}%`,
-          top: `${mousePos.y * 100}%`
-        }}
-      ></div>
+      {/* Central Cinema Editorial Stage */}
+      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 my-auto relative z-10">
+        <div className="relative rounded-3xl bg-[#0B0C0E]/86 backdrop-blur-2xl border border-white/12 shadow-[0_32px_90px_rgba(0,0,0,0.92)] px-6 sm:px-12 py-9 sm:py-12 text-center overflow-hidden">
+          {/* Specular Top Edge Highlight */}
+          <div className="absolute top-0 inset-x-12 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
 
-      {/* Spacer for navbar */}
-      <div className="h-10 sm:h-14"></div>
-
-      {/* Main Content inside frosted glass card */}
-      <div className="max-w-4xl mx-auto px-6 sm:px-10 py-10 sm:py-12 text-center my-auto relative z-10 rounded-3xl bg-[#0B0C0E]/82 backdrop-blur-xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)]">
-        
-        {/* Top Alternance Badge */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] sm:text-[12px] text-white/90 mb-8 shadow-2xl hover:border-[#E03A3A]/40 transition-all duration-300 select-none">
-          
-          {/* Alternance Pill */}
-          <div className="bg-[#E03A3A] text-white font-bold text-[10px] uppercase py-1 px-3 rounded-full tracking-wider flex items-center justify-center min-w-[88px] h-6 shadow-[0_0_12px_rgba(224,58,58,0.4)]">
-            <span>ALTERNANCE</span>
+          {/* Top Alternance Status Pill */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/12 text-[11px] sm:text-xs text-white/90 mb-7 shadow-xl">
+            <span className="inline-flex items-center gap-1.5 bg-[#E03A3A] text-white font-bold text-[10px] uppercase py-1 px-3 rounded-full tracking-[0.14em] shadow-[0_0_18px_rgba(224,58,58,0.45)]">
+              ALTERNANCE 2026
+            </span>
+            <span className="font-light tracking-wide text-white/85 pr-1">
+              BTS Audiovisuel Montage &amp; Post-prod • Paris&apos;Com Sup
+            </span>
           </div>
 
-          <span className="font-light tracking-wide text-white/90">
-            BTS Audiovisuel Montage & Post-production • Paris'Com Sup • Rythme 2j école / 3j entreprise
-          </span>
-        </div>
+          {/* Main Display Title */}
+          <div className="mb-6">
+            <p className="text-[11px] font-mono uppercase tracking-[0.34em] text-[#FF5555] font-semibold mb-3">
+              {PROFILE.fullName} • {PROFILE.age}
+            </p>
+            <h1 className="font-serif italic font-normal text-4xl sm:text-6xl lg:text-[4.25rem] tracking-tight text-white leading-[1.08]">
+              Monteur Vidéo &amp; Post-Production
+              <br />
+              <span className="neon-steady mt-1">
+                À la Recherche d&apos;une Alternance
+              </span>
+            </h1>
+          </div>
 
-        {/* Headline with Cormorant Garamond Serif Italic */}
-        <div className="mb-6">
-          <p className="text-xs uppercase tracking-[0.35em] text-[#E03A3A] font-semibold mb-3">
-            Antony Raimbault
+          {/* Concise Recruiter Value Pitch */}
+          <p className="max-w-2xl mx-auto text-sm sm:text-[15px] text-white/75 font-light leading-relaxed mb-8">
+            Spécialisé sur <strong className="text-white font-medium">Adobe After Effects</strong>{' '}
+            et <strong className="text-white font-medium">Premiere Pro</strong>, avec une expérience
+            concrète en auto-entreprise et une rigueur issue de la Licence Maths &amp; Informatique.
+            Prêt à intégrer votre équipe <strong className="text-white font-medium">3 jours par semaine</strong>{' '}
+            pour produire des vidéos rythmées, habillées et immédiatement exploitables.
           </p>
-          <h1 className="font-serif italic font-normal text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.12]">
-            Monteur Vidéo & Post-Production <br />
-            <span className="neon-broken not-italic font-serif italic cursor-default select-none">
-              À la Recherche d'une Alternance
-            </span>
-          </h1>
-        </div>
 
-        {/* Subtitle / Pitch */}
-        <p className="max-w-2xl mx-auto text-sm sm:text-base text-white/80 font-light leading-relaxed tracking-wide mb-8">
-          Étudiant de 18 ans à l'école Paris'Com Sup en BTS Audiovisuel (option Montage et Post-production). Alliant sens narratif, maîtrise technique d'<strong>Adobe Premiere Pro</strong> et d'<strong>After Effects</strong> et rigueur de production, je recherche une alternance en Île-de-France pour contribuer activement à vos projets vidéo.
-        </p>
+          {/* Clean Studio Key Facts Strip (Lucide Icons, Zero Emojis) */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-9">
+            {keyFacts.map(({ icon: Icon, label, highlight }) => (
+              <span
+                key={label}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono border ${
+                  highlight
+                    ? 'bg-[#E03A3A]/10 border-[#E03A3A]/35 text-white font-medium'
+                    : 'bg-white/[0.04] border-white/10 text-white/80'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${highlight ? 'text-[#FF5555]' : 'text-white/55'}`} />
+                <span>{label}</span>
+              </span>
+            ))}
+          </div>
 
-        {/* Quick parameters badges */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 text-[11px] font-mono text-white/60">
-          <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-[#E03A3A]/40 text-white font-medium shadow-[0_0_10px_rgba(224,58,58,0.15)]">
-            🏫 École : Paris'Com Sup
-          </span>
-          <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/85">
-            📅 Rythme : 2j École / 3j Entreprise
-          </span>
-          <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/85">
-            📍 Localisation : Île-de-France (78 / Paris)
-          </span>
-          <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/85">
-            🎬 Contrat : Apprentissage / Pro
-          </span>
-        </div>
+          {/* Primary Recruiter CTAs */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            {/* Primary CTA: Launch Showreel 2026 Lightbox */}
+            <button
+              type="button"
+              onClick={onOpenShowreel}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#E03A3A] hover:bg-[#c92a2a] text-white pl-3 pr-7 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all duration-300 hover:scale-[1.03] shadow-[0_0_32px_rgba(224,58,58,0.45)] group cursor-pointer"
+            >
+              <span className="w-8 h-8 rounded-full bg-white text-[#0B0C0E] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+              </span>
+              <span>Regarder le Showreel 2026</span>
+            </button>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          
-          {/* Primary CTA: Download CV */}
-          <a
-            href={`${import.meta.env.BASE_URL}CV_Antony_Raimbault.pdf`}
-            target="_blank"
-            rel="noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#E03A3A] hover:bg-[#c92a2a] text-white px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.15em] font-semibold transition-all duration-300 hover:scale-105 shadow-[0_0_25px_rgba(224,58,58,0.4)] group"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-y-0.5 transition-transform">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Télécharger mon CV (PDF)</span>
-          </a>
+            {/* Secondary CTA: View / Download CV */}
+            <div className="w-full sm:w-auto flex items-center gap-2">
+              <a
+                href={PROFILE.cvUrl}
+                download="CV_Antony_Raimbault.pdf"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-white text-[#0B0C0E] hover:bg-white/90 px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.13em] font-bold transition-all duration-300 hover:scale-[1.03] shadow-lg"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>CV (PDF)</span>
+              </a>
+              <button
+                type="button"
+                onClick={onOpenCv}
+                className="inline-flex items-center justify-center gap-1.5 bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white/85 hover:text-white px-4 py-3.5 rounded-full text-xs uppercase tracking-wider font-medium transition-all cursor-pointer"
+                title="Prévisualiser le CV sur cette page"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Aperçu</span>
+              </button>
+            </div>
 
-          {/* Secondary CTA: Projects */}
-          <a
-            href="#projects"
-            className="relative w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-white/[0.09] to-white/[0.04] hover:from-white/[0.16] hover:to-white/[0.09] backdrop-blur-xl text-white border border-white/25 hover:border-[#E03A3A]/70 px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-all duration-300 hover:scale-105 shadow-2xl hover:shadow-[0_0_30px_rgba(224,58,58,0.25)] group overflow-hidden"
-          >
-            {/* Ambient Shimmer Sweep */}
-            <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none"></span>
-
-            {/* Glowing Mini Play Pill */}
-            <span className="relative w-7 h-7 rounded-full bg-white/10 text-white flex items-center justify-center group-hover:bg-[#E03A3A] group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(224,58,58,0.6)] transition-all duration-300 shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
-              </svg>
-            </span>
-
-            <span>Explorer mes Projets</span>
-
-            {/* Gliding Arrow */}
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/60 group-hover:text-white group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-all">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-
-          {/* Tertiary CTA: Contact */}
-          <a
-            href="#contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-white/75 hover:text-white px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.15em] font-medium transition-all hover:bg-white/5"
-          >
-            <span>Me Contacter</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
-
+            {/* Tertiary CTA: Contact */}
+            <a
+              href="#contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-white/75 hover:text-white px-5 py-3.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-colors hover:bg-white/5"
+            >
+              <span>Me Contacter</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
+
+      {/* Discreet Scroll Cue */}
+      <a
+        href="#projects"
+        className="relative z-10 mt-8 inline-flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-[0.26em] text-white/45 hover:text-white/85 transition-colors group"
+      >
+        <span>Explorer les réalisations</span>
+        <ChevronDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
+      </a>
     </section>
   );
 };
