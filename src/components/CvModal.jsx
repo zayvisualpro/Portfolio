@@ -22,26 +22,28 @@ const CvModal = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[1100] bg-[#050608]/95 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-[1100] bg-[#050403]/95 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Aperçu du CV d'Antony Raimbault"
     >
       <div
-        className="w-full max-w-4xl h-[90vh] bg-[#0F1117] border border-white/15 rounded-2xl sm:rounded-3xl shadow-[0_30px_100px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col animate-modal-in"
+        className="w-full max-w-4xl h-[90vh] bg-[#0C0B09] border border-[#F3EDE2]/20 shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Toolbar */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#0A0B0F] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#E03A3A]/15 border border-[#E03A3A]/30 text-[#FF5555] shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-[#F3EDE2]/12 bg-[#070605] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="inline-flex items-center justify-center w-8 h-8 bg-[#FF3B1F] text-[#070605] shrink-0">
               <FileText className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-white truncate">CV_Antony_Raimbault.pdf</p>
-              <p className="text-[10px] font-mono text-white/45 truncate">
-                BTS Audiovisuel • Paris&apos;Com Sup • Rythme 2j / 3j
+              <p className="font-mono text-xs font-bold text-[#F3EDE2] truncate">
+                CV_Antony_Raimbault.pdf
+              </p>
+              <p className="text-[10px] font-mono text-[#F3EDE2]/45 truncate">
+                BTS Audiovisuel • Paris&apos;Com Sup • 2j École / 3j Entreprise
               </p>
             </div>
           </div>
@@ -50,7 +52,7 @@ const CvModal = ({ isOpen, onClose }) => {
             <a
               href={PROFILE.cvUrl}
               download="CV_Antony_Raimbault.pdf"
-              className="inline-flex items-center gap-1.5 bg-[#E03A3A] hover:bg-[#c92a2a] text-white px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 bg-[#FF3B1F] hover:bg-[#F3EDE2] text-[#070605] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Télécharger</span>
@@ -59,16 +61,16 @@ const CvModal = ({ isOpen, onClose }) => {
               href={PROFILE.cvUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white px-3 py-2 rounded-lg text-xs font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#F3EDE2]/20 hover:border-[#F3EDE2] text-[#F3EDE2]/80 hover:text-[#F3EDE2] px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors"
               title="Ouvrir dans un nouvel onglet"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Nouvel onglet</span>
+              <span className="hidden sm:inline">Onglet</span>
             </a>
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-2 bg-[#F3EDE2] hover:bg-[#FF3B1F] text-[#070605] text-xs font-mono font-bold transition-colors cursor-pointer"
               aria-label="Fermer l'aperçu du CV"
             >
               <X className="w-4 h-4" />
@@ -77,7 +79,7 @@ const CvModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Embedded PDF Viewer */}
-        <div className="flex-1 bg-[#1A1C23] relative">
+        <div className="flex-1 bg-[#1A1815] relative">
           <iframe
             src={`${PROFILE.cvUrl}#view=FitH`}
             title="Curriculum Vitae Antony Raimbault"

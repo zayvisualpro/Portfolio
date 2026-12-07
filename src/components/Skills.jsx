@@ -1,74 +1,121 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
-  Layers,
   Star,
   Play,
-  CheckCircle2,
+  Check,
   Globe,
   Clapperboard,
   Dumbbell,
+  MoveHorizontal,
   Sliders,
 } from 'lucide-react';
 import { PIPELINE_STEPS, PROJECTS_DATA } from '../data/portfolioData';
-import { handleSpotlightMove } from '../hooks/useScrollReveal';
 
-const AfterEffectsIcon = () => (
-  <div className="w-13 h-13 rounded-xl bg-[#00005B] border-2 border-[#CF96FD]/85 flex items-center justify-center text-[#CF96FD] font-black text-xl tracking-tight shadow-[0_0_25px_rgba(207,150,253,0.28)] group-hover:scale-105 group-hover:shadow-[0_0_30px_rgba(207,150,253,0.5)] transition-all duration-300 shrink-0 select-none">
+const AfterEffectsBadge = () => (
+  <div className="w-12 h-12 bg-[#00005B] border border-[#CF96FD] flex items-center justify-center text-[#CF96FD] font-display font-extrabold text-xl tracking-tight shrink-0 select-none">
     Ae
   </div>
 );
 
-const PremiereIcon = () => (
-  <div className="w-13 h-13 rounded-xl bg-[#00005B] border-2 border-[#9999FF]/85 flex items-center justify-center text-[#9999FF] font-black text-xl tracking-tight shadow-[0_0_25px_rgba(153,153,255,0.28)] group-hover:scale-105 group-hover:shadow-[0_0_30px_rgba(153,153,255,0.5)] transition-all duration-300 shrink-0 select-none">
+const PremiereBadge = () => (
+  <div className="w-12 h-12 bg-[#00005B] border border-[#9999FF] flex items-center justify-center text-[#9999FF] font-display font-extrabold text-xl tracking-tight shrink-0 select-none">
     Pr
   </div>
 );
 
 const Skills = ({ onSelectProject }) => {
+  const [sliderPos, setSliderPos] = useState(52);
+  const [isDraggingLab, setIsDraggingLab] = useState(false);
+  const [activeLabIdx, setActiveLabIdx] = useState(0);
+  const [activePipeStep, setActivePipeStep] = useState(2);
+  const labRef = useRef(null);
+
+  useEffect(() => {
+    if (!isDraggingLab) return;
+    const onMove = (e) => {
+      if (!labRef.current) return;
+      const rect = labRef.current.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      setSliderPos(Math.min(94, Math.max(6, pct)));
+    };
+    const onUp = () => setIsDraggingLab(false);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+  }, [isDraggingLab]);
+
   const motionProject = PROJECTS_DATA.find((p) => p.code === 'MOTION_04');
   const interviewProject = PROJECTS_DATA.find((p) => p.code === 'MEDIA_02');
+  const ytProject = PROJECTS_DATA.find((p) => p.code === 'YT_03');
+
+  const labSamples = [
+    {
+      code: 'MEDIA_02',
+      label: 'Interview / Podcast',
+      img: interviewProject?.thumbnail,
+      lut: 'REC.709 STUDIO TEAL & SKIN LOCK',
+    },
+    {
+      code: 'YT_03',
+      label: 'Face Caméra YouTube',
+      img: ytProject?.thumbnail,
+      lut: 'WARM TUNGSTEN CONTRAST +16',
+    },
+  ];
+
+  const currentSample = labSamples[activeLabIdx];
+
+  const updateSliderFromClientX = (clientX) => {
+    if (!labRef.current) return;
+    const rect = labRef.current.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(Math.min(94, Math.max(6, pct)));
+  };
 
   const mainSoftwares = [
     {
       name: 'Adobe After Effects',
-      icon: <AfterEffectsIcon />,
+      icon: <AfterEffectsBadge />,
       tag: 'Motion & Compositing',
       badge: 'Très Haute Maîtrise',
-      badgeHighlight: 'Outil de prédilection',
-      statusNote: 'Outil N°1 • Cœur d’expertise',
+      badgeHighlight: 'Outil N°1 • Prédilection',
+      statusNote: 'Cœur d’expertise créative',
       masteryTitle: 'Très Haute Maîtrise (Prédilection)',
-      desc: "Animations vectorielles 2D/3D, typographie cinétique, incrustations fond vert, tracking de mouvement, habillage graphique complet et vulgarisation visuelle de niveau studio.",
+      desc: "Animations vectorielles 2D/3D, typographie cinétique, incrustations fond vert, tracking de mouvement, habillage graphique complet et vulgarisation visuelle de niveau agence.",
       capabilities: [
         'Motion Design 2D / 3D',
         'Tracking & Incrustation',
         'Typographie Cinétique',
         'Compositing Avancé',
       ],
-      keyframes: [18, 48, 76, 98],
+      keyframes: [16, 46, 74, 97],
       barFill: '100%',
       accentColor: '#CF96FD',
-      proofLabel: 'Voir la preuve : Pourquoi pas sur Mars ? (Full Motion 60 FPS)',
+      proofLabel: 'Preuve vidéo : Pourquoi pas sur Mars ? (Full Motion 60 FPS)',
       proofProject: motionProject,
     },
     {
       name: 'Adobe Premiere Pro',
-      icon: <PremiereIcon />,
+      icon: <PremiereBadge />,
       tag: 'Montage & Post-Production',
       badge: 'Très Bonne Maîtrise',
       badgeHighlight: null,
       statusNote: 'Workflow fluide en production',
       masteryTitle: 'Très Bonne Maîtrise',
-      desc: "Dérushage intensif, montage narratif cut et rythmé, synchronisation multicam, mixage vocal et sound design, gestion de proxies légers et exports multi-supports.",
+      desc: "Dérushage intensif, montage narratif cut et rythmé, découpage multicam, nettoyage et mixage audio, workflow proxies légers et exports calibrés multi-formats.",
       capabilities: [
         'Montage Cut & Narratif',
         'Multicam & Mixage Audio',
         'Workflow Proxies Légers',
         'Exports Tous Formats',
       ],
-      keyframes: [22, 54, 84],
+      keyframes: [20, 52, 84],
       barFill: '86%',
       accentColor: '#9999FF',
-      proofLabel: 'Voir la preuve : Les Extraterriens (Interview Média)',
+      proofLabel: 'Preuve vidéo : Les Extraterriens (Montage Média)',
       proofProject: interviewProject,
     },
   ];
@@ -96,78 +143,230 @@ const Skills = ({ onSelectProject }) => {
   return (
     <section
       id="skills"
-      className="py-24 sm:py-32 bg-[#0D0F13] relative border-t border-white/5 overflow-hidden"
+      className="py-24 sm:py-32 bg-[#070605] text-[#F3EDE2] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 reveal-init">
-          <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-[#FF5555] font-semibold inline-flex items-center gap-2 mb-2">
-            <Sliders className="w-3.5 h-3.5" />
-            <span>03 // OUTILS &amp; SAVOIR-FAIRE</span>
-          </span>
-          <h2 className="font-serif italic text-4xl sm:text-5xl lg:text-6xl text-white font-normal leading-tight">
-            Compétences &amp; Outils de Production
-          </h2>
-          <p className="mt-4 text-xs sm:text-sm text-white/60 leading-relaxed font-light">
-            Une maîtrise opérationnelle de la suite vidéo Adobe enrichie par une méthodologie
-            rigoureuse et un savoir-être adapté aux studios et agences.
-          </p>
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 relative z-10">
+        {/* Section Masthead */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-16 border-b border-[#F3EDE2]/15 reveal-init">
+          <div className="lg:col-span-8">
+            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#FF3B1F] font-semibold inline-flex items-center gap-2 mb-3">
+              <Sliders className="w-3.5 h-3.5" />
+              <span>04 // CHAMBRE NOIRE &amp; SAVOIR-FAIRE</span>
+            </span>
+            <h2 className="font-display font-extrabold uppercase text-[clamp(2rem,5.5vw,4.5rem)] tracking-[-0.035em] text-[#F3EDE2] leading-[0.92]">
+              OUTILS{' '}
+              <span className="font-serif italic font-normal lowercase tracking-normal text-[#FF3B1F]">
+                &amp; Labo Post-Prod
+              </span>
+            </h2>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <p className="text-xs sm:text-sm text-[#F3EDE2]/65 font-light leading-relaxed">
+              Testez ci-dessous le moniteur interactif d&apos;étalonnage et découvrez mes logiciels
+              phares reliés directement à leurs preuves vidéo.
+            </p>
+          </div>
         </div>
 
-        {/* Core Adobe Softwares Grid (After Effects N°1 + Premiere Pro) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+        {/* INTERACTIVE COLOR-GRADING BEFORE / AFTER DARKROOM LAB */}
+        <div className="mb-16 border border-[#F3EDE2]/18 bg-[#0C0B09] reveal-init">
+          {/* Monitor Top HUD */}
+          <div className="px-4 sm:px-6 py-3 border-b border-[#F3EDE2]/12 bg-[#090807] flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em]">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2 h-2 bg-[#FF3B1F]" />
+              <span className="text-[#F3EDE2] font-bold">LABO ÉTALONNAGE INTERACTIF</span>
+              <span className="hidden md:inline text-[#F3EDE2]/35">— GLISSEZ LE CURSEUR</span>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              {labSamples.map((sample, idx) => (
+                <button
+                  key={sample.code}
+                  type="button"
+                  onClick={() => setActiveLabIdx(idx)}
+                  className={`px-3 py-1 border text-[9.5px] tracking-[0.15em] transition-colors cursor-pointer ${
+                    activeLabIdx === idx
+                      ? 'bg-[#FF3B1F] border-[#FF3B1F] text-[#070605] font-bold'
+                      : 'border-[#F3EDE2]/15 text-[#F3EDE2]/60 hover:text-[#F3EDE2]'
+                  }`}
+                >
+                  {sample.code}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Interactive Draggable Split-Screen Monitor */}
+            <div className="lg:col-span-8 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#F3EDE2]/12 bg-[#070605]">
+              <div
+                ref={labRef}
+                data-cursor="drag"
+                onMouseDown={(e) => {
+                  setIsDraggingLab(true);
+                  updateSliderFromClientX(e.clientX);
+                }}
+                onTouchMove={(e) => {
+                  if (e.touches[0]) updateSliderFromClientX(e.touches[0].clientX);
+                }}
+                onTouchStart={(e) => {
+                  if (e.touches[0]) updateSliderFromClientX(e.touches[0].clientX);
+                }}
+                className="relative aspect-video w-full overflow-hidden border border-[#F3EDE2]/20 select-none cursor-ew-resize bg-black"
+                role="slider"
+                aria-label="Comparateur étalonnage avant et après"
+                aria-valuemin={6}
+                aria-valuemax={94}
+                aria-valuenow={Math.round(sliderPos)}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowLeft') setSliderPos((p) => Math.max(6, p - 5));
+                  if (e.key === 'ArrowRight') setSliderPos((p) => Math.min(94, p + 5));
+                }}
+              >
+                {/* RIGHT / UNDER LAYER: FINAL GRADED MASTER */}
+                <img
+                  src={currentSample.img}
+                  alt={`${currentSample.label} — Grade Final`}
+                  draggable={false}
+                  className="absolute inset-0 w-full h-full object-cover contrast-112 saturate-115 brightness-102"
+                />
+
+                {/* LEFT / CLIPPED LAYER: FLAT RAW LOG CAMERA FEED */}
+                <div
+                  className="absolute inset-0 overflow-hidden"
+                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                >
+                  <img
+                    src={currentSample.img}
+                    alt={`${currentSample.label} — Rush Log Brut`}
+                    draggable={false}
+                    className="w-full h-full object-cover saturate-[0.28] contrast-[0.74] brightness-[1.08] sepia-[0.09]"
+                  />
+                </div>
+
+                {/* Corner Labels */}
+                <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#070605]/85 border border-[#F3EDE2]/20 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#F3EDE2]/75 pointer-events-none">
+                  S-LOG3 // RUSH BRUT
+                </div>
+                <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#FF3B1F] font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#070605] pointer-events-none">
+                  MASTER REC.709 // GRADED
+                </div>
+
+                {/* Vertical Split Divider + Draggable Handle */}
+                <div
+                  className="absolute top-0 bottom-0 w-[2px] bg-[#FF3B1F] shadow-[0_0_16px_rgba(255,59,31,0.8)] pointer-events-none z-20"
+                  style={{ left: `${sliderPos}%` }}
+                >
+                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#FF3B1F] text-[#070605] border-2 border-[#F3EDE2] flex items-center justify-center shadow-2xl">
+                    <MoveHorizontal className="w-4 h-4" />
+                  </div>
+                </div>
+
+                {/* Bottom Live LUT Readout */}
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[#F3EDE2]/80 bg-[#070605]/75 px-3 py-1.5 border border-[#F3EDE2]/12 pointer-events-none">
+                  <span>{currentSample.label}</span>
+                  <span className="text-[#E5C185] hidden sm:inline">LUT : {currentSample.lut}</span>
+                  <span>SPLIT {Math.round(sliderPos)}%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Info Panel */}
+            <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-[#0F0D0B]">
+              <div className="space-y-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E5C185] font-semibold block">
+                  SENS DU DÉTAIL VISUEL
+                </span>
+                <h3 className="font-serif italic text-3xl sm:text-4xl text-[#F3EDE2] leading-tight">
+                  Colorimétrie &amp; Finition Studio
+                </h3>
+                <p className="text-xs sm:text-sm text-[#F3EDE2]/70 font-light leading-relaxed">
+                  Un bon montage ne s&apos;arrête pas au cut. J&apos;accorde un soin particulier à
+                  l&apos;équilibre des teintes de peau, au contraste cinéma, à la lisibilité des
+                  animations et à la cohérence sonore sur chaque livrable.
+                </p>
+
+                {/* Mini Color Wheels Visual Accent */}
+                <div className="grid grid-cols-3 gap-2 pt-2 font-mono text-[9px] uppercase tracking-wider text-center">
+                  <div className="p-3 border border-[#F3EDE2]/12 bg-[#070605]">
+                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#F3EDE2]/30 bg-[conic-gradient(from_0deg,#ff3b1f,#e5c185,#3b82f6,#a855f7,#ff3b1f)] opacity-75" />
+                    <span className="text-[#F3EDE2]/60">LIFT</span>
+                  </div>
+                  <div className="p-3 border border-[#F3EDE2]/12 bg-[#070605]">
+                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#F3EDE2]/30 bg-[conic-gradient(from_120deg,#ff3b1f,#e5c185,#3b82f6,#a855f7,#ff3b1f)] opacity-75" />
+                    <span className="text-[#F3EDE2]/60">GAMMA</span>
+                  </div>
+                  <div className="p-3 border border-[#F3EDE2]/12 bg-[#070605]">
+                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#F3EDE2]/30 bg-[conic-gradient(from_240deg,#ff3b1f,#e5c185,#3b82f6,#a855f7,#ff3b1f)] opacity-75" />
+                    <span className="text-[#F3EDE2]/60">GAIN</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-[#F3EDE2]/12 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#F3EDE2]/50">
+                <span>GLISSEZ À GAUCHE / DROITE</span>
+                <button
+                  type="button"
+                  onClick={() => setSliderPos(50)}
+                  className="text-[#FF3B1F] hover:text-[#F3EDE2] font-bold cursor-pointer"
+                >
+                  RESET 50/50
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* CORE ADOBE SOFTWARES: AFTER EFFECTS (N°1) & PREMIERE PRO */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-14">
           {mainSoftwares.map((sw, index) => (
             <div
               key={sw.name}
-              onMouseMove={handleSpotlightMove}
-              style={{ transitionDelay: `${index * 120}ms` }}
-              className="studio-card p-7 sm:p-8 rounded-2xl transition-all duration-400 hover:-translate-y-1.5 relative overflow-hidden group reveal-init flex flex-col justify-between"
+              style={{ transitionDelay: `${index * 100}ms` }}
+              className="editorial-frame p-7 sm:p-8 flex flex-col justify-between reveal-init"
             >
               <div>
-                {/* Top Tags */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#F3EDE2]/10">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] uppercase font-mono tracking-widest text-[#FF6B6B] px-2.5 py-1 rounded-md bg-[#E03A3A]/10 border border-[#E03A3A]/25">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 border border-[#FF3B1F]/40 text-[#FF3B1F]">
                       {sw.tag}
                     </span>
                     {sw.badgeHighlight && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono tracking-wider text-[#E1BFFF] px-2.5 py-1 rounded-full bg-[#CF96FD]/15 border border-[#CF96FD]/35">
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 bg-[#CF96FD]/15 border border-[#CF96FD]/45 text-[#E5C3FF] font-bold">
                         <Star className="w-3 h-3 fill-current" />
                         <span>{sw.badgeHighlight}</span>
                       </span>
                     )}
                   </div>
-
                   <span
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold"
+                    className="font-mono text-[10px] uppercase tracking-wider font-bold px-2.5 py-1 border"
                     style={{
-                      backgroundColor: `${sw.accentColor}1A`,
                       color: sw.accentColor,
-                      border: `1px solid ${sw.accentColor}45`,
+                      borderColor: `${sw.accentColor}55`,
+                      backgroundColor: `${sw.accentColor}14`,
                     }}
                   >
-                    <span>{sw.badge}</span>
+                    {sw.badge}
                   </span>
                 </div>
 
-                {/* Software Identity */}
                 <div className="flex items-center gap-4 mb-4">
                   {sw.icon}
-                  <h3 className="font-serif italic text-2xl sm:text-3xl text-white">
+                  <h3 className="font-serif italic text-3xl sm:text-4xl text-[#F3EDE2]">
                     {sw.name}
                   </h3>
                 </div>
 
-                <p className="text-xs sm:text-[13px] text-white/65 leading-relaxed font-light mb-5">
+                <p className="text-xs sm:text-[13.5px] text-[#F3EDE2]/70 font-light leading-relaxed mb-5">
                   {sw.desc}
                 </p>
 
-                {/* Concrete Capabilities */}
-                <div className="flex flex-wrap gap-1.5 mb-6">
+                <div className="flex flex-wrap gap-1.5 mb-7">
                   {sw.capabilities.map((cap) => (
                     <span
                       key={cap}
-                      className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-white/80"
+                      className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#F3EDE2]/14 text-[#F3EDE2]/80"
                     >
                       {cap}
                     </span>
@@ -176,31 +375,27 @@ const Skills = ({ onSelectProject }) => {
               </div>
 
               <div className="space-y-4">
-                {/* NLE Keyframe Mastery Track (No percentages!) */}
-                <div className="pt-5 border-t border-white/10 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="text-white/50 text-[11px] font-mono">{sw.statusNote}</span>
-                    <span
-                      className="font-mono text-[11px] font-semibold"
-                      style={{ color: sw.accentColor }}
-                    >
+                {/* NLE Keyframe Diamond Mastery Track (Zero Percentages) */}
+                <div className="pt-5 border-t border-[#F3EDE2]/10 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                    <span className="text-[#F3EDE2]/45">{sw.statusNote}</span>
+                    <span className="font-bold" style={{ color: sw.accentColor }}>
                       {sw.masteryTitle}
                     </span>
                   </div>
 
-                  <div className="relative w-full bg-white/[0.06] h-2.5 rounded-full overflow-visible flex items-center">
+                  <div className="relative w-full bg-[#F3EDE2]/10 h-2 flex items-center">
                     <div
-                      className="h-full rounded-full transition-all duration-1000 group-hover:brightness-115"
+                      className="h-full"
                       style={{
                         width: sw.barFill,
-                        background: `linear-gradient(90deg, ${sw.accentColor}80 0%, ${sw.accentColor} 100%)`,
+                        backgroundColor: sw.accentColor,
                       }}
                     />
-                    {/* Keyframe Diamond Markers */}
                     {sw.keyframes.map((pos) => (
                       <span
                         key={pos}
-                        className="absolute w-2.5 h-2.5 rotate-45 border border-[#0B0C0E] shadow-sm"
+                        className="absolute w-2.5 h-2.5 rotate-45 border border-[#070605]"
                         style={{
                           left: `calc(${pos}% - 5px)`,
                           backgroundColor: sw.accentColor,
@@ -211,22 +406,23 @@ const Skills = ({ onSelectProject }) => {
                   </div>
                 </div>
 
-                {/* Clickable Proof Link directly to VideoModal */}
+                {/* Clickable Proof Link directly into Cinema Modal */}
                 {sw.proofProject && onSelectProject && (
                   <button
                     type="button"
+                    data-cursor="play"
                     onClick={() => onSelectProject(sw.proofProject)}
-                    className="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-left transition-all cursor-pointer group/proof"
+                    className="w-full flex items-center justify-between gap-3 px-4 py-3 border border-[#F3EDE2]/15 hover:border-[#FF3B1F] bg-[#0A0908] text-left transition-colors cursor-pointer group"
                   >
-                    <span className="text-[11px] text-white/80 group-hover/proof:text-white font-medium truncate">
+                    <span className="text-xs text-[#F3EDE2]/85 group-hover:text-[#F3EDE2] truncate">
                       {sw.proofLabel}
                     </span>
                     <span
-                      className="inline-flex items-center gap-1 text-[10px] font-mono uppercase font-semibold shrink-0"
+                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase font-bold shrink-0"
                       style={{ color: sw.accentColor }}
                     >
                       <Play className="w-3 h-3 fill-current" />
-                      <span>Voir</span>
+                      <span>LIRE</span>
                     </span>
                   </button>
                 )}
@@ -235,51 +431,72 @@ const Skills = ({ onSelectProject }) => {
           ))}
         </div>
 
-        {/* 5-Step Post-Production Pipeline */}
-        <div
-          onMouseMove={handleSpotlightMove}
-          className="studio-card p-6 sm:p-9 rounded-2xl mb-12 reveal-init"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 pb-5 border-b border-white/10">
+        {/* INTERACTIVE 5-STEP POST-PRODUCTION PIPELINE */}
+        <div className="border border-[#F3EDE2]/15 bg-[#0C0B09] p-6 sm:p-9 mb-14 reveal-init">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#F3EDE2]/12">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#FF5555] font-semibold inline-flex items-center gap-1.5 mb-1">
-                <Layers className="w-3.5 h-3.5" />
-                <span>MAÎTRISE DE BOUT EN BOUT</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF3B1F] font-bold block mb-1">
+                CHAÎNE DE PRODUCTION COMPLÈTE
               </span>
-              <h3 className="font-serif italic text-2xl sm:text-3xl text-white">
+              <h3 className="font-serif italic text-3xl sm:text-4xl text-[#F3EDE2]">
                 Du Dérushage au Master Final
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-white/45">
-              Autonomie sur l&apos;ensemble de la chaîne créative
-            </span>
+
+            {/* Synchronized Mini NLE Sequence Bar */}
+            <div className="flex items-center gap-1 font-mono text-[9px] uppercase">
+              {PIPELINE_STEPS.map((s, idx) => (
+                <button
+                  key={s.step}
+                  type="button"
+                  onClick={() => setActivePipeStep(idx)}
+                  className={`px-2.5 py-1.5 border transition-all cursor-pointer ${
+                    activePipeStep === idx
+                      ? 'bg-[#FF3B1F] border-[#FF3B1F] text-[#070605] font-bold'
+                      : 'border-[#F3EDE2]/15 text-[#F3EDE2]/55 hover:border-[#F3EDE2]/45'
+                  }`}
+                >
+                  {s.step}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {PIPELINE_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="p-4 rounded-xl bg-black/30 border border-white/[0.07] hover:border-[#E03A3A]/35 transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-mono text-[11px] font-bold text-[#FF5555] block mb-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#F3EDE2]/12">
+            {PIPELINE_STEPS.map((item, idx) => {
+              const isSelected = activePipeStep === idx;
+              return (
+                <div
+                  key={item.step}
+                  onMouseEnter={() => setActivePipeStep(idx)}
+                  className={`p-5 border-r border-b border-[#F3EDE2]/12 transition-colors ${
+                    isSelected ? 'bg-[#FF3B1F]/10' : 'bg-[#090807]'
+                  }`}
+                >
+                  <span
+                    className={`font-display font-extrabold text-2xl block mb-3 ${
+                      isSelected ? 'text-[#FF3B1F]' : 'text-[#F3EDE2]/35'
+                    }`}
+                  >
                     {item.step}
                   </span>
-                  <h4 className="text-xs font-semibold text-white mb-1.5">{item.title}</h4>
-                  <p className="text-[11.5px] text-white/60 font-light leading-relaxed">
+                  <h4 className="font-serif italic text-2xl text-[#F3EDE2] leading-tight mb-2">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs text-[#F3EDE2]/65 font-light leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Savoir-faire tags */}
-          <div className="mt-7 pt-6 border-t border-white/[0.07] flex flex-wrap justify-center gap-2">
+          {/* Savoir-faire Tags */}
+          <div className="mt-7 flex flex-wrap gap-2">
             {expertises.map((item) => (
               <span
                 key={item}
-                className="px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-[11.5px] text-white/80 font-light hover:border-[#E03A3A]/50 hover:bg-[#E03A3A]/10 hover:text-white transition-all duration-200"
+                className="font-mono text-[10px] uppercase tracking-[0.12em] px-3 py-1.5 border border-[#F3EDE2]/14 text-[#F3EDE2]/75 hover:border-[#FF3B1F] hover:text-[#F3EDE2] transition-colors"
               >
                 {item}
               </span>
@@ -287,51 +504,44 @@ const Skills = ({ onSelectProject }) => {
           </div>
         </div>
 
-        {/* Soft Skills, Languages & Interests Bento */}
-        <div
-          onMouseMove={handleSpotlightMove}
-          className="studio-card p-7 sm:p-9 rounded-2xl reveal-init"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Soft Skills */}
-            <div className="lg:col-span-7">
-              <h4 className="text-[11px] font-mono uppercase tracking-[0.22em] text-white/55 font-semibold mb-4">
-                Qualités &amp; Savoir-Être en Équipe
-              </h4>
-              <div className="flex flex-wrap gap-2.5">
-                {softSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-white/85 font-light hover:border-white/25 transition-colors"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5555] shrink-0" />
-                    <span>{skill}</span>
-                  </span>
-                ))}
-              </div>
+        {/* SOFT SKILLS, LANGUAGES & INTERESTS */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#F3EDE2]/15 bg-[#0C0B09] reveal-init">
+          <div className="lg:col-span-7 p-7 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#F3EDE2]/15">
+            <h4 className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#FF3B1F] font-bold mb-5">
+              QUALITÉS &amp; SAVOIR-ÊTRE EN ÉQUIPE
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {softSkills.map((skill) => (
+                <div
+                  key={skill}
+                  className="flex items-center gap-2.5 p-3 border border-[#F3EDE2]/10 bg-[#080706] text-xs text-[#F3EDE2]/85"
+                >
+                  <Check className="w-3.5 h-3.5 text-[#FF3B1F] shrink-0" />
+                  <span>{skill}</span>
+                </div>
+              ))}
             </div>
+          </div>
 
-            {/* Languages & Interests */}
-            <div className="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-8 grid grid-cols-2 gap-6 text-xs">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-white/45 text-[10px] uppercase font-mono tracking-wider mb-2">
-                  <Globe className="w-3.5 h-3.5 text-[#FF5555]" />
-                  <span>Langues</span>
-                </span>
-                <p className="text-white font-medium">Français — Natif</p>
-                <p className="text-white/70 font-light mt-1">Anglais — Niveau B2</p>
-              </div>
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-white/45 text-[10px] uppercase font-mono tracking-wider mb-2">
-                  <Clapperboard className="w-3.5 h-3.5 text-[#FF5555]" />
-                  <span>Centres d&apos;intérêt</span>
-                </span>
-                <p className="text-white font-medium">Cinéma &amp; Réalisation</p>
-                <p className="text-white/70 font-light mt-1 inline-flex items-center gap-1.5">
-                  <Dumbbell className="w-3 h-3 text-white/45" />
-                  <span>Pratique Sportive</span>
-                </p>
-              </div>
+          <div className="lg:col-span-5 p-7 sm:p-8 grid grid-cols-2 gap-6 content-center">
+            <div>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF3B1F] font-bold mb-3">
+                <Globe className="w-3.5 h-3.5" />
+                <span>Langues</span>
+              </span>
+              <p className="text-sm font-semibold text-[#F3EDE2]">Français — Natif</p>
+              <p className="text-xs text-[#F3EDE2]/65 font-light mt-1">Anglais — Niveau B2</p>
+            </div>
+            <div>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF3B1F] font-bold mb-3">
+                <Clapperboard className="w-3.5 h-3.5" />
+                <span>Passions</span>
+              </span>
+              <p className="text-sm font-semibold text-[#F3EDE2]">Cinéma &amp; Réalisation</p>
+              <p className="text-xs text-[#F3EDE2]/65 font-light mt-1 inline-flex items-center gap-1.5">
+                <Dumbbell className="w-3.5 h-3.5 text-[#E5C185]" />
+                <span>Pratique Sportive</span>
+              </p>
             </div>
           </div>
         </div>

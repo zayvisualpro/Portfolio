@@ -8,6 +8,7 @@ import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Preloader from './components/Preloader';
 import TimelineScrubber from './components/TimelineScrubber';
+import CinemaCursor from './components/CinemaCursor';
 import VideoModal from './components/VideoModal';
 import CvModal from './components/CvModal';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -20,7 +21,7 @@ function App() {
 
   useScrollReveal();
 
-  // Scroll-spy to keep both TimelineScrubber and Navbar synced with current section
+  // Scroll-spy syncing TimelineScrubber and Navbar
   useEffect(() => {
     const sectionIds = ['home', 'projects', 'about', 'skills', 'contact'];
     const sections = sectionIds
@@ -48,24 +49,27 @@ function App() {
   const openShowreel = () => setSelectedProject(PROJECTS_DATA[0]);
 
   return (
-    <div className="min-h-screen bg-[#0B0C0E] text-[#EDEDED] font-sans antialiased relative selection:bg-[#E03A3A] selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#070605] text-[#F3EDE2] font-sans antialiased relative selection:bg-[#FF3B1F] selection:text-[#070605] overflow-x-hidden">
+      {/* Custom Spring-Following Cinema Cursor (desktop fine pointers only) */}
+      <CinemaCursor />
+
       {/* Interactive Scrubbable NLE Timeline Bar */}
       <TimelineScrubber activeSection={activeSection} />
 
-      {/* Cinema Slate Preloader (zero flicker, skippable) */}
+      {/* 35mm Film Slate Preloader (zero flicker, skippable) */}
       <Preloader />
 
-      {/* Subtle 35mm Analog Film Grain */}
+      {/* Subtle 35mm Analog Film Grain Overlay */}
       <div className="film-grain" aria-hidden="true" />
 
-      {/* Fixed Studio Navigation */}
+      {/* Minimal Architectural Studio Navigation */}
       <Navbar
         activeSection={activeSection}
         onOpenShowreel={openShowreel}
         onOpenCv={() => setCvModalOpen(true)}
       />
 
-      {/* Main Content — Recruiter-Optimized Flow (Work First!) */}
+      {/* Main Content — Editorial Contrast Journey (Noir 35mm ↔ Papier Crème ↔ Chambre Noire) */}
       <main className="opacity-100">
         <Hero onOpenShowreel={openShowreel} onOpenCv={() => setCvModalOpen(true)} />
         <Projects onSelectProject={setSelectedProject} />
@@ -74,44 +78,53 @@ function App() {
         <Contact onOpenCv={() => setCvModalOpen(true)} />
       </main>
 
-      {/* Editorial Studio Footer */}
-      <footer className="py-12 border-t border-white/10 bg-[#08090B] text-xs text-white/45">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left">
-            <div className="text-xs tracking-[0.22em] font-bold text-white uppercase">
-              {PROFILE.fullName}
+      {/* Monumental Editorial Footer */}
+      <footer className="border-t border-[#F3EDE2]/15 bg-[#050403] pt-14 pb-10 overflow-hidden">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
+          {/* Oversized Archival Wordmark */}
+          <div className="pb-10 mb-8 border-b border-[#F3EDE2]/12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="font-display font-extrabold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] text-[#F3EDE2]/90 leading-none">
+              {PROFILE.fullName}{' '}
+              <span className="font-serif italic font-normal text-[#FF3B1F]">
+                &apos;26
+              </span>
             </div>
-            <p className="font-light text-white/45 mt-1">
-              © {new Date().getFullYear()} {PROFILE.fullName} • Alternance BTS Audiovisuel (Paris&apos;Com Sup • 2j/3j).
-            </p>
+
+            <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <button
+                type="button"
+                data-cursor="play"
+                onClick={openShowreel}
+                className="inline-flex items-center gap-1.5 text-[#FF3B1F] hover:text-[#F3EDE2] font-bold transition-colors cursor-pointer"
+              >
+                <Play className="w-3 h-3 fill-current" />
+                <span>Showreel</span>
+              </button>
+              <span className="text-[#F3EDE2]/20">/</span>
+              <a
+                href={PROFILE.cvUrl}
+                download="CV_Antony_Raimbault.pdf"
+                className="inline-flex items-center gap-1.5 text-[#F3EDE2]/75 hover:text-[#F3EDE2] transition-colors"
+              >
+                <Download className="w-3 h-3" />
+                <span>CV PDF</span>
+              </a>
+              <span className="text-[#F3EDE2]/20">/</span>
+              <a
+                href="#home"
+                className="inline-flex items-center gap-1 text-[#F3EDE2]/75 hover:text-[#FF3B1F] transition-colors"
+              >
+                <span>Haut</span>
+                <ArrowUp className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={openShowreel}
-              className="inline-flex items-center gap-1.5 text-white/70 hover:text-[#FF5555] uppercase tracking-wider text-[11px] font-medium transition-colors cursor-pointer"
-            >
-              <Play className="w-3 h-3 fill-current" />
-              <span>Showreel 2026</span>
-            </button>
-            <span className="text-white/15">•</span>
-            <a
-              href={PROFILE.cvUrl}
-              download="CV_Antony_Raimbault.pdf"
-              className="inline-flex items-center gap-1.5 text-white/70 hover:text-white uppercase tracking-wider text-[11px] font-medium transition-colors"
-            >
-              <Download className="w-3 h-3" />
-              <span>CV PDF</span>
-            </a>
-            <span className="text-white/15">•</span>
-            <a
-              href="#home"
-              className="inline-flex items-center gap-1 text-white/70 hover:text-white uppercase tracking-wider text-[11px] font-medium transition-colors"
-            >
-              <span>Haut de page</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </a>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F3EDE2]/40">
+            <span>
+              © {new Date().getFullYear()} {PROFILE.fullName} — BTS AUDIOVISUEL PARIS&apos;COM SUP
+            </span>
+            <span>MONTAGE &amp; POST-PRODUCTION • ALTERNANCE 2J / 3J</span>
           </div>
         </div>
       </footer>
