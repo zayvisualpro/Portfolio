@@ -77,7 +77,7 @@ const About = ({ onOpenCv }) => {
             return (
               <div
                 key={pillar.number}
-                className="p-6 sm:p-7 border-r border-b border-[#0C0A0D]/20 bg-[#F4EFE6] hover:bg-[#ECE4D6] transition-colors flex flex-col justify-between relative"
+                className="p-6 sm:p-7 border-r border-b border-[#0C0A0D]/20 bg-[#B4E1E2] hover:bg-[#A1D4D6] transition-colors flex flex-col justify-between relative"
               >
                 <div
                   className="absolute top-0 left-0 right-0 h-1"
@@ -96,7 +96,7 @@ const About = ({ onOpenCv }) => {
                       className="font-mono text-[9.5px] uppercase tracking-[0.18em] px-2 py-0.5 font-bold"
                       style={{
                         backgroundColor: pillar.accent,
-                        color: isGold ? '#0C0A0D' : '#F4EFE6',
+                        color: isGold ? '#0C0A0D' : '#B4E1E2',
                       }}
                     >
                       ATOUT
@@ -124,7 +124,7 @@ const About = ({ onOpenCv }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-24">
           {/* Left 5 Cols: Archival Print Portrait with Vintage Berry Shadow */}
           <div className="lg:col-span-5 reveal-init">
-            <div className="border-2 border-[#0C0A0D] bg-[#FAF7F1] p-3 sm:p-4 shadow-[10px_10px_0px_#8F2D56]">
+            <div className="border-2 border-[#0C0A0D] bg-[#CBEBED] p-3 sm:p-4 shadow-[10px_10px_0px_#8F2D56]">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#0C0A0D]/65 pb-2.5 mb-2.5 border-b border-[#0C0A0D]/15">
                 <span>TIRAGE 18A // PORTRAIT</span>
                 <span className="text-[#218380] font-bold">IDF • 78 / PARIS</span>
@@ -136,7 +136,7 @@ const About = ({ onOpenCv }) => {
                   alt="Antony Raimbault — Monteur Vidéo & Motion Designer"
                   className="w-full h-full object-cover object-[center_18%] hover:scale-103 transition-transform duration-700"
                 />
-                <div className="absolute bottom-3 left-3 bg-[#218380] text-[#F4EFE6] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
+                <div className="absolute bottom-3 left-3 bg-[#218380] text-[#B4E1E2] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
                   ALTERNANCE 2026–2028
                 </div>
               </div>
@@ -154,7 +154,7 @@ const About = ({ onOpenCv }) => {
                   type="button"
                   data-cursor="CV"
                   onClick={onOpenCv}
-                  className="inline-flex items-center gap-1.5 bg-[#0C0A0D] hover:bg-[#FF3B1F] text-[#F4EFE6] px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-[#0C0A0D] hover:bg-[#FF3B1F] text-[#B4E1E2] px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>CV PDF</span>
@@ -189,7 +189,7 @@ const About = ({ onOpenCv }) => {
             </div>
 
             {/* Graphic 5-Day Rhythm Stamp (Teal School / Scarlet Company / Gold Highlight) */}
-            <div className="border-2 border-[#0C0A0D] bg-[#FAF7F1] p-5 sm:p-6 mb-7">
+            <div className="border-2 border-[#0C0A0D] bg-[#CBEBED] p-5 sm:p-6 mb-7">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] font-bold text-[#0C0A0D]">
                   RYTHME D&apos;ALTERNANCE HEBDOMADAIRE
@@ -207,7 +207,7 @@ const About = ({ onOpenCv }) => {
                       key={item.day}
                       className={`p-2.5 sm:p-3 text-center border ${
                         isCompany
-                          ? 'bg-[#FF3B1F] border-[#0C0A0D] text-[#FAF7F1]'
+                          ? 'bg-[#FF3B1F] border-[#0C0A0D] text-[#CBEBED]'
                           : 'bg-[#218380]/15 border-[#218380] text-[#0C0A0D]'
                       }`}
                     >
@@ -216,7 +216,7 @@ const About = ({ onOpenCv }) => {
                       </span>
                       <span
                         className={`block font-mono text-[9px] uppercase tracking-wider mt-0.5 truncate ${
-                          isCompany ? 'text-[#FAF7F1] font-semibold' : 'text-[#218380] font-bold'
+                          isCompany ? 'text-[#CBEBED] font-semibold' : 'text-[#218380] font-bold'
                         }`}
                       >
                         {item.label}
@@ -255,7 +255,7 @@ const About = ({ onOpenCv }) => {
               <a
                 href={PROFILE.cvUrl}
                 download="CV_Antony_Raimbault.pdf"
-                className="inline-flex items-center gap-2 bg-[#0C0A0D] hover:bg-[#FF3B1F] text-[#F4EFE6] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#0C0A0D] hover:bg-[#FF3B1F] text-[#B4E1E2] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Télécharger mon CV (PDF)</span>
@@ -265,7 +265,7 @@ const About = ({ onOpenCv }) => {
                 type="button"
                 data-cursor="CV"
                 onClick={onOpenCv}
-                className="inline-flex items-center gap-2 border-2 border-[#218380] text-[#218380] hover:bg-[#218380] hover:text-[#F4EFE6] px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 border-2 border-[#218380] text-[#218380] hover:bg-[#218380] hover:text-[#B4E1E2] px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Aperçu</span>
@@ -320,7 +320,7 @@ const About = ({ onOpenCv }) => {
                       <span className="font-mono text-xs font-bold text-[#FF3B1F]">
                         {item.period}
                       </span>
-                      <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#8F2D56] text-[#F4EFE6]">
+                      <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#8F2D56] text-[#B4E1E2]">
                         {item.status}
                       </span>
                     </div>
@@ -356,7 +356,7 @@ const About = ({ onOpenCv }) => {
                       <span className="font-mono text-xs font-bold text-[#FF3B1F]">
                         {item.period}
                       </span>
-                      <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#218380] text-[#F4EFE6]">
+                      <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#218380] text-[#B4E1E2]">
                         {item.tag}
                       </span>
                     </div>

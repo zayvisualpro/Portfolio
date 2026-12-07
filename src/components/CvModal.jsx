@@ -29,18 +29,18 @@ const CvModal = ({ isOpen, onClose }) => {
       aria-label="Aperçu du CV d'Antony Raimbault"
     >
       <div
-        className="w-full max-w-4xl h-[90vh] bg-[#100D11] border border-[#F4EFE6]/20 shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col animate-modal-in"
+        className="w-full max-w-4xl h-[90vh] bg-[#100D11] border border-[#B4E1E2]/20 shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-full h-1 palette-bar" aria-hidden="true" />
         {/* Top Toolbar */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-[#F4EFE6]/12 bg-[#080709] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-[#B4E1E2]/12 bg-[#080709] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <span className="inline-flex items-center justify-center w-8 h-8 bg-[#FFBC42] text-[#080709] shrink-0">
               <FileText className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-xs font-bold text-[#F4EFE6] truncate">
+              <p className="font-mono text-xs font-bold text-[#B4E1E2] truncate">
                 CV_Antony_Raimbault.pdf
               </p>
               <p className="text-[10px] font-mono text-[#73D2DE] truncate">
@@ -53,7 +53,7 @@ const CvModal = ({ isOpen, onClose }) => {
             <a
               href={PROFILE.cvUrl}
               download="CV_Antony_Raimbault.pdf"
-              className="inline-flex items-center gap-1.5 bg-[#FF3B1F] hover:bg-[#F3EDE2] text-[#070605] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-1.5 bg-[#FF3B1F] hover:bg-[#B4E1E2] text-[#070605] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Télécharger</span>
@@ -62,7 +62,7 @@ const CvModal = ({ isOpen, onClose }) => {
               href={PROFILE.cvUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[#F3EDE2]/20 hover:border-[#F3EDE2] text-[#F3EDE2]/80 hover:text-[#F3EDE2] px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#B4E1E2]/20 hover:border-[#B4E1E2] text-[#B4E1E2]/80 hover:text-[#B4E1E2] px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors"
               title="Ouvrir dans un nouvel onglet"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -71,7 +71,7 @@ const CvModal = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1 px-2.5 py-2 bg-[#F3EDE2] hover:bg-[#FF3B1F] text-[#070605] text-xs font-mono font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-2 bg-[#B4E1E2] hover:bg-[#FF3B1F] text-[#070605] text-xs font-mono font-bold transition-colors cursor-pointer"
               aria-label="Fermer l'aperçu du CV"
             >
               <X className="w-4 h-4" />

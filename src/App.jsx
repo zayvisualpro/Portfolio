@@ -49,7 +49,7 @@ function App() {
   const openShowreel = () => setSelectedProject(PROJECTS_DATA[0]);
 
   return (
-    <div className="min-h-screen bg-[#070605] text-[#F3EDE2] font-sans antialiased relative selection:bg-[#FF3B1F] selection:text-[#070605] overflow-x-hidden">
+    <div className="min-h-screen bg-[#070605] text-[#B4E1E2] font-sans antialiased relative selection:bg-[#FF3B1F] selection:text-[#070605] overflow-x-hidden">
       {/* Custom Spring-Following Cinema Cursor (desktop fine pointers only) */}
       <CinemaCursor />
 
@@ -82,8 +82,8 @@ function App() {
       <footer className="bg-[#060507] overflow-hidden">
         <div className="w-full h-1.5 palette-bar" aria-hidden="true" />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 pt-14 pb-10">
-          <div className="pb-10 mb-8 border-b border-[#F4EFE6]/12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="font-display font-extrabold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] text-[#F4EFE6]/92 leading-none">
+          <div className="pb-10 mb-8 border-b border-[#B4E1E2]/12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="font-display font-extrabold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] text-[#B4E1E2]/92 leading-none">
               {PROFILE.fullName}{' '}
               <span className="font-serif italic font-normal text-[#FFBC42]">
                 &apos;26
@@ -100,7 +100,7 @@ function App() {
                 <Play className="w-3 h-3 fill-current" />
                 <span>Showreel</span>
               </button>
-              <span className="text-[#F4EFE6]/20">/</span>
+              <span className="text-[#B4E1E2]/20">/</span>
               <a
                 href={PROFILE.cvUrl}
                 download="CV_Antony_Raimbault.pdf"
@@ -109,10 +109,10 @@ function App() {
                 <Download className="w-3 h-3" />
                 <span>CV PDF</span>
               </a>
-              <span className="text-[#F4EFE6]/20">/</span>
+              <span className="text-[#B4E1E2]/20">/</span>
               <a
                 href="#home"
-                className="inline-flex items-center gap-1 text-[#F4EFE6]/75 hover:text-[#FF3B1F] transition-colors"
+                className="inline-flex items-center gap-1 text-[#B4E1E2]/75 hover:text-[#FF3B1F] transition-colors"
               >
                 <span>Haut</span>
                 <ArrowUp className="w-3.5 h-3.5" />
@@ -120,7 +120,7 @@ function App() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B4E1E2]/45">
             <span>
               © {new Date().getFullYear()} {PROFILE.fullName} — BTS AUDIOVISUEL PARIS&apos;COM SUP
             </span>

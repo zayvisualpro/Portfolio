@@ -90,7 +90,7 @@ const Contact = ({ onOpenCv }) => {
   return (
     <section
       id="contact"
-      className="bg-[#080709] text-[#F4EFE6] relative overflow-hidden"
+      className="bg-[#080709] text-[#B4E1E2] relative overflow-hidden"
     >
       {/* FULL-BLEED SUNFLOWER GOLD KINETIC POSTER RIBBON */}
       <div className="w-full h-1.5 palette-bar" aria-hidden="true" />
@@ -109,17 +109,17 @@ const Contact = ({ onOpenCv }) => {
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-24 sm:py-32 relative z-10">
         {/* Giant Brutalist Header */}
-        <div className="pb-12 mb-14 border-b border-[#F4EFE6]/15 reveal-init">
+        <div className="pb-12 mb-14 border-b border-[#B4E1E2]/15 reveal-init">
           <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#73D2DE] font-bold block mb-4">
             05 // RECRUTEMENT &amp; CONTACT DIRECT
           </span>
-          <h2 className="font-display font-extrabold uppercase text-[clamp(1.95rem,6.8vw,6.4rem)] leading-[0.88] tracking-[-0.04em] text-[#F4EFE6]">
+          <h2 className="font-display font-extrabold uppercase text-[clamp(1.95rem,6.8vw,6.4rem)] leading-[0.88] tracking-[-0.04em] text-[#B4E1E2]">
             TRAVAILLONS{' '}
             <span className="font-serif italic font-normal lowercase tracking-normal text-[#73D2DE]">
               ensemble
             </span>
           </h2>
-          <p className="mt-6 max-w-xl text-sm sm:text-base text-[#F4EFE6]/72 font-light leading-relaxed">
+          <p className="mt-6 max-w-xl text-sm sm:text-base text-[#B4E1E2]/72 font-light leading-relaxed">
             Vous recherchez un alternant fiable, créatif et opérationnel dès le premier jour sur
             After Effects &amp; Premiere Pro ? Échangeons par email pour convenir d&apos;un
             entretien.
@@ -133,7 +133,7 @@ const Contact = ({ onOpenCv }) => {
             {/* Email Block */}
             <div className="editorial-frame border-t-2 border-t-[#FF3B1F] p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div>
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#F4EFE6]/50 mb-4">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#B4E1E2]/50 mb-4">
                   <span className="inline-flex items-center gap-2 text-[#FF3B1F] font-bold">
                     <Mail className="w-3.5 h-3.5" />
                     <span>EMAIL DIRECT</span>
@@ -142,7 +142,7 @@ const Contact = ({ onOpenCv }) => {
                 </div>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="font-serif italic text-2xl sm:text-3xl text-[#F4EFE6] hover:text-[#FFBC42] transition-colors break-all block"
+                  className="font-serif italic text-2xl sm:text-3xl text-[#B4E1E2] hover:text-[#FFBC42] transition-colors break-all block"
                 >
                   {PROFILE.email}
                 </a>
@@ -187,10 +187,10 @@ const Contact = ({ onOpenCv }) => {
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFBC42] font-bold block mb-2">
                   DOSSIER CANDIDATURE
                 </span>
-                <h3 className="font-serif italic text-2xl sm:text-3xl text-[#F4EFE6] mb-1">
+                <h3 className="font-serif italic text-2xl sm:text-3xl text-[#B4E1E2] mb-1">
                   Curriculum Vitae (PDF)
                 </h3>
-                <p className="text-xs text-[#F4EFE6]/62 font-light">
+                <p className="text-xs text-[#B4E1E2]/62 font-light">
                   Version A4 imprimable avec QR code intégré vers le portfolio.
                 </p>
               </div>
@@ -208,7 +208,7 @@ const Contact = ({ onOpenCv }) => {
                   type="button"
                   data-cursor="CV"
                   onClick={onOpenCv}
-                  className="inline-flex items-center justify-center gap-1.5 border border-[#218380] bg-[#218380]/20 hover:bg-[#218380] text-[#73D2DE] hover:text-[#F4EFE6] px-4 py-3 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 border border-[#218380] bg-[#218380]/20 hover:bg-[#218380] text-[#73D2DE] hover:text-[#B4E1E2] px-4 py-3 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Aperçu</span>
@@ -228,10 +228,10 @@ const Contact = ({ onOpenCv }) => {
                   <Play className="w-4 h-4 fill-current ml-0.5" />
                 </span>
                 <div>
-                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4EFE6]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#B4E1E2]">
                     Playlist YouTube Complète
                   </p>
-                  <p className="text-xs text-[#F4EFE6]/55 font-light">
+                  <p className="text-xs text-[#B4E1E2]/55 font-light">
                     Accès direct à l&apos;ensemble de mes montages
                   </p>
                 </div>
@@ -251,10 +251,10 @@ const Contact = ({ onOpenCv }) => {
                 <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#73D2DE] font-bold block mb-1.5">
                   COMPOSITEUR RAPIDE RECRUTEUR
                 </span>
-                <h3 className="font-serif italic text-3xl sm:text-4xl text-[#F4EFE6]">
+                <h3 className="font-serif italic text-3xl sm:text-4xl text-[#B4E1E2]">
                   Proposer un entretien en 30 secondes
                 </h3>
-                <p className="text-xs text-[#F4EFE6]/58 font-light mt-1">
+                <p className="text-xs text-[#B4E1E2]/58 font-light mt-1">
                   Choisissez un objet : votre message s&apos;ouvre pré-rempli dans votre messagerie
                   ou se copie en un clic.
                 </p>
@@ -262,7 +262,7 @@ const Contact = ({ onOpenCv }) => {
 
               {/* Topic Selector */}
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/55 mb-2">
+                <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#B4E1E2]/55 mb-2">
                   Sujet
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -275,8 +275,8 @@ const Contact = ({ onOpenCv }) => {
                         onClick={() => setSelectedTopic(topic)}
                         className={`px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#218380] border-[#73D2DE] text-[#F4EFE6] font-bold'
-                            : 'border-[#F4EFE6]/15 text-[#F4EFE6]/65 hover:border-[#73D2DE] hover:text-[#F4EFE6]'
+                            ? 'bg-[#218380] border-[#73D2DE] text-[#B4E1E2] font-bold'
+                            : 'border-[#B4E1E2]/15 text-[#B4E1E2]/65 hover:border-[#73D2DE] hover:text-[#B4E1E2]'
                         }`}
                       >
                         {topic.label}
@@ -290,7 +290,7 @@ const Contact = ({ onOpenCv }) => {
               <div>
                 <label
                   htmlFor="recruiter-company"
-                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/55 mb-1.5"
+                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#B4E1E2]/55 mb-1.5"
                 >
                   Studio / Agence / Entreprise (optionnel)
                 </label>
@@ -300,7 +300,7 @@ const Contact = ({ onOpenCv }) => {
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Ex. Boîte de production Paris, Agence Média..."
-                  className="w-full px-4 py-3 bg-[#080709] border border-[#F4EFE6]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#F4EFE6] placeholder:text-[#F4EFE6]/30 transition-colors"
+                  className="w-full px-4 py-3 bg-[#080709] border border-[#B4E1E2]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#B4E1E2] placeholder:text-[#B4E1E2]/30 transition-colors"
                 />
               </div>
 
@@ -308,7 +308,7 @@ const Contact = ({ onOpenCv }) => {
               <div>
                 <label
                   htmlFor="recruiter-message"
-                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/55 mb-1.5"
+                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#B4E1E2]/55 mb-1.5"
                 >
                   Message ou créneau d&apos;entretien (optionnel)
                 </label>
@@ -318,7 +318,7 @@ const Contact = ({ onOpenCv }) => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={selectedTopic.placeholder}
-                  className="w-full px-4 py-3 bg-[#080709] border border-[#F4EFE6]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#F4EFE6] placeholder:text-[#F4EFE6]/30 transition-colors resize-none"
+                  className="w-full px-4 py-3 bg-[#080709] border border-[#B4E1E2]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#B4E1E2] placeholder:text-[#B4E1E2]/30 transition-colors resize-none"
                 />
               </div>
             </div>
@@ -358,7 +358,7 @@ const Contact = ({ onOpenCv }) => {
         </div>
 
         {/* Bottom Mobility Bar */}
-        <div className="pt-6 border-t border-[#F4EFE6]/12 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F4EFE6]/65 reveal-init">
+        <div className="pt-6 border-t border-[#B4E1E2]/12 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B4E1E2]/65 reveal-init">
           <span className="inline-flex items-center gap-2">
             <span className="w-2 h-2 bg-[#73D2DE]" />
             <span>RENTRÉE 2026 • ENTRETIENS IMMÉDIATS</span>
