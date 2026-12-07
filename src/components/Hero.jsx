@@ -274,7 +274,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
             href="#projects"
             className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#FFBC42] hover:text-[#FF3B1F] transition-colors shrink-0 font-bold"
           >
-            <span>VOIR LES FILMS</span>
+            <span>VOIR LES PROJETS</span>
             <ArrowDownRight className="w-3.5 h-3.5" />
           </a>
         </div>

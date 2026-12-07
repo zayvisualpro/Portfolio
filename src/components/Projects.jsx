@@ -55,7 +55,7 @@ const Projects = ({ onSelectProject }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-14 border-b border-[#F4EFE6]/15 reveal-init">
           <div className="lg:col-span-8">
             <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#FFBC42] font-semibold block mb-3">
-              02 // ARCHIVES &amp; FILMS SÉLECTIONNÉS
+              02 // PROJETS SÉLECTIONNÉS
             </span>
             <h2 className="font-display font-extrabold uppercase text-[clamp(2rem,5.5vw,4.5rem)] tracking-[-0.035em] text-[#F4EFE6] leading-[0.92]">
               PLAN-CONTACT{' '}

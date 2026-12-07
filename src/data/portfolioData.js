@@ -28,7 +28,7 @@ export const PALETTE = {
 
 export const TIMELINE_CHAPTERS = [
   { id: 'home', code: 'V1', label: '01_INTRO', title: 'Accueil', color: '#FF3B1F', start: 0, width: 18 },
-  { id: 'projects', code: 'V2', label: '02_REEL', title: 'Projets & Showreel', color: '#FFBC42', start: 18, width: 27 },
+  { id: 'projects', code: 'V2', label: '02_PROJETS', title: 'Projets', color: '#FFBC42', start: 18, width: 27 },
   { id: 'about', code: 'V3', label: '03_PROFIL', title: 'Alternance & Profil', color: '#8F2D56', start: 45, width: 24 },
   { id: 'skills', code: 'V4', label: '04_LABO', title: 'Labo & Outils', color: '#218380', start: 69, width: 17 },
   { id: 'contact', code: 'A1', label: '05_CONTACT', title: 'Recrutement', color: '#73D2DE', start: 86, width: 14 },

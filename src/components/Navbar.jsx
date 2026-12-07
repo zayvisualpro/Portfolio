@@ -17,7 +17,7 @@ const Navbar = ({ activeSection, onOpenShowreel, onOpenCv }) => {
 
   const links = [
     { id: 'home', num: '01', name: 'Intro', href: '#home', color: '#FF3B1F' },
-    { id: 'projects', num: '02', name: 'Films & Reel', href: '#projects', color: '#FFBC42' },
+    { id: 'projects', num: '02', name: 'Projets', href: '#projects', color: '#FFBC42' },
     { id: 'about', num: '03', name: 'Dossier', href: '#about', color: '#8F2D56' },
     { id: 'skills', num: '04', name: 'Labo & Outils', href: '#skills', color: '#218380' },
     { id: 'contact', num: '05', name: 'Contact', href: '#contact', color: '#73D2DE' },
