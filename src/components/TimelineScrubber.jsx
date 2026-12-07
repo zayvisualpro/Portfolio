@@ -73,7 +73,7 @@ const TimelineScrubber = ({ activeSection }) => {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-50 h-8 bg-[#080709]/95 backdrop-blur-xl border-b border-[#B4E1E2]/12 select-none hidden sm:flex items-center justify-between px-5 lg:px-8 font-mono text-[10px] text-[#B4E1E2]/55"
+      className="fixed top-0 left-0 right-0 z-50 h-8 bg-[#080709]/95 backdrop-blur-xl border-b border-[#E4ECE5]/12 select-none hidden sm:flex items-center justify-between px-5 lg:px-8 font-mono text-[10px] text-[#E4ECE5]/55"
       role="navigation"
       aria-label="Timeline interactive de navigation"
     >
@@ -85,8 +85,8 @@ const TimelineScrubber = ({ activeSection }) => {
         <span className="px-1.5 py-0.5 bg-[#8F2D56]/30 text-[#FFBC42] font-bold text-[9px] border border-[#8F2D56]/65">
           A1
         </span>
-        <span className="text-[#B4E1E2]/20">//</span>
-        <span className="text-[#B4E1E2] font-semibold tracking-[0.16em]">BOBINE_2026</span>
+        <span className="text-[#E4ECE5]/20">//</span>
+        <span className="text-[#E4ECE5] font-semibold tracking-[0.16em]">BOBINE_2026</span>
       </div>
 
       {/* Center: Interactive 5-Color Scrubbable Track */}
@@ -99,7 +99,7 @@ const TimelineScrubber = ({ activeSection }) => {
         }}
         onMouseMove={handleTrackHover}
         onMouseLeave={() => setHoverInfo(null)}
-        className="relative flex-1 max-w-2xl mx-6 h-5 bg-[#0F0C11] border border-[#B4E1E2]/14 overflow-visible flex items-center cursor-ew-resize"
+        className="relative flex-1 max-w-2xl mx-6 h-5 bg-[#0F0C11] border border-[#E4ECE5]/14 overflow-visible flex items-center cursor-ew-resize"
         title="Cliquez sur un plan ou glissez la tête de lecture"
       >
         {/* Ruler Ticks */}
@@ -107,7 +107,7 @@ const TimelineScrubber = ({ activeSection }) => {
           {Array.from({ length: 29 }).map((_, i) => (
             <span
               key={i}
-              className={`w-[1px] bg-[#B4E1E2] ${i % 4 === 0 ? 'h-full' : 'h-1.5'} self-start`}
+              className={`w-[1px] bg-[#E4ECE5] ${i % 4 === 0 ? 'h-full' : 'h-1.5'} self-start`}
             />
           ))}
         </div>
@@ -131,7 +131,7 @@ const TimelineScrubber = ({ activeSection }) => {
               >
                 <span
                   className={`text-[8.5px] tracking-[0.14em] font-semibold truncate transition-colors ${
-                    isActive ? 'text-[#B4E1E2]' : 'text-[#B4E1E2]/70'
+                    isActive ? 'text-[#E4ECE5]' : 'text-[#E4ECE5]/70'
                   }`}
                 >
                   {chapter.label}
@@ -148,7 +148,7 @@ const TimelineScrubber = ({ activeSection }) => {
             style={{ left: `${hoverInfo.pct}%` }}
           >
             <div
-              className="absolute top-6 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-[#080709] border text-[9px] text-[#B4E1E2] whitespace-nowrap shadow-xl"
+              className="absolute top-6 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-[#080709] border text-[9px] text-[#E4ECE5] whitespace-nowrap shadow-xl"
               style={{ borderColor: hoverInfo.chapter.color }}
             >
               {hoverInfo.chapter.title}

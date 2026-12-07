@@ -27,7 +27,7 @@ const Navbar = ({ activeSection, onOpenShowreel, onOpenCv }) => {
     <nav
       className={`fixed w-full z-40 transition-all duration-300 top-0 sm:top-8 ${
         scrolled
-          ? 'bg-[#080709]/92 backdrop-blur-xl border-b border-[#B4E1E2]/12 py-3'
+          ? 'bg-[#080709]/92 backdrop-blur-xl border-b border-[#E4ECE5]/12 py-3'
           : 'bg-gradient-to-b from-[#080709]/90 via-[#080709]/45 to-transparent py-4 border-b border-transparent'
       }`}
     >
@@ -38,7 +38,7 @@ const Navbar = ({ activeSection, onOpenShowreel, onOpenCv }) => {
             AR
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-bold tracking-[0.14em] text-xs sm:text-sm uppercase text-[#B4E1E2] leading-tight">
+            <span className="font-display font-bold tracking-[0.14em] text-xs sm:text-sm uppercase text-[#E4ECE5] leading-tight">
               {PROFILE.fullName}
             </span>
             <span className="text-[9px] font-mono tracking-[0.18em] text-[#73D2DE] uppercase">
@@ -56,16 +56,16 @@ const Navbar = ({ activeSection, onOpenShowreel, onOpenCv }) => {
                 key={link.id}
                 href={link.href}
                 className={`group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
-                  isActive ? 'text-[#B4E1E2] font-semibold' : 'text-[#B4E1E2]/55 hover:text-[#B4E1E2]'
+                  isActive ? 'text-[#E4ECE5] font-semibold' : 'text-[#E4ECE5]/55 hover:text-[#E4ECE5]'
                 }`}
               >
                 <span
                   className="w-1.5 h-1.5 transition-transform group-hover:scale-125"
                   style={{
-                    backgroundColor: isActive ? link.color : 'rgba(180,225,226,0.22)',
+                    backgroundColor: isActive ? link.color : 'rgba(228,236,229,0.22)',
                   }}
                 />
-                <span className="text-[9px] text-[#B4E1E2]/35">{link.num}</span>
+                <span className="text-[9px] text-[#E4ECE5]/35">{link.num}</span>
                 <span>{link.name}</span>
               </a>
             );
@@ -127,7 +127,7 @@ const Navbar = ({ activeSection, onOpenShowreel, onOpenCv }) => {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 text-[#B4E1E2]/80 hover:text-[#FFBC42] cursor-pointer"
+            className="p-2 text-[#E4ECE5]/80 hover:text-[#FFBC42] cursor-pointer"
             aria-label="Menu de navigation"
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -137,14 +137,14 @@ const Navbar = ({ activeSection, onOpenShowreel, onOpenCv }) => {
 
       {/* Mobile Editorial Drawer */}
       {isOpen && (
-        <div className="lg:hidden bg-[#080709]/98 backdrop-blur-2xl border-b border-[#B4E1E2]/15 px-6 py-6 space-y-2 animate-card-appear">
+        <div className="lg:hidden bg-[#080709]/98 backdrop-blur-2xl border-b border-[#E4ECE5]/15 px-6 py-6 space-y-2 animate-card-appear">
           {links.map((link) => (
             <a
               key={link.id}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-between py-2.5 border-b border-[#B4E1E2]/10 font-mono text-xs uppercase tracking-[0.18em]"
-              style={{ color: activeSection === link.id ? link.color : 'rgba(180,225,226,0.8)' }}
+              className="flex items-center justify-between py-2.5 border-b border-[#E4ECE5]/10 font-mono text-xs uppercase tracking-[0.18em]"
+              style={{ color: activeSection === link.id ? link.color : 'rgba(228,236,229,0.8)' }}
             >
               <span>{link.name}</span>
               <span className="text-[10px] opacity-50">{link.num}</span>

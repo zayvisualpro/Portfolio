@@ -45,7 +45,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
             {[...row1, ...row1, ...row1].map((p, idx) => (
               <div
                 key={`h1-${idx}`}
-                className="w-72 sm:w-96 aspect-video overflow-hidden border border-[#B4E1E2]/15 bg-[#100D11] relative shrink-0"
+                className="w-72 sm:w-96 aspect-video overflow-hidden border border-[#E4ECE5]/15 bg-[#100D11] relative shrink-0"
               >
                 <img
                   src={p.thumbnail}
@@ -67,7 +67,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
             {[...row2, ...row2, ...row2].map((p, idx) => (
               <div
                 key={`h2-${idx}`}
-                className="w-72 sm:w-96 aspect-video overflow-hidden border border-[#B4E1E2]/15 bg-[#100D11] relative shrink-0"
+                className="w-72 sm:w-96 aspect-video overflow-hidden border border-[#E4ECE5]/15 bg-[#100D11] relative shrink-0"
               >
                 <img
                   src={p.thumbnail}
@@ -105,17 +105,17 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
       {/* Main Editorial Poster Container */}
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 flex-1 flex flex-col justify-between py-6 sm:py-10">
         {/* Top Metadata Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#B4E1E2]/15 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E4ECE5]/15 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em]">
           <div className="flex items-center gap-3">
             <span className="inline-block w-2 h-2 bg-[#FF3B1F]" />
-            <span className="text-[#B4E1E2] font-semibold">
+            <span className="text-[#E4ECE5] font-semibold">
               {PROFILE.fullName} — {PROFILE.age}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <span className="text-[#73D2DE]">PARIS&apos;COM SUP • BTS AUDIOVISUEL</span>
-            <span className="hidden md:inline text-[#B4E1E2]/25">/</span>
+            <span className="hidden md:inline text-[#E4ECE5]/25">/</span>
             <span className="text-[#FFBC42] font-bold">ALTERNANCE 2J ÉCOLE • 3J ENTREPRISE</span>
           </div>
         </div>
@@ -132,7 +132,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
           </div>
 
           <h1 className="select-none">
-            <span className="block font-display font-extrabold uppercase text-[clamp(2.15rem,8.5vw,8.2rem)] leading-[0.88] tracking-[-0.04em] text-[#B4E1E2]">
+            <span className="block font-display font-extrabold uppercase text-[clamp(2.15rem,8.5vw,8.2rem)] leading-[0.88] tracking-[-0.04em] text-[#E4ECE5]">
               MONTEUR{' '}
               <span className="text-stroke-frosted font-extrabold">VIDÉO</span>
             </span>
@@ -140,7 +140,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
               <span className="font-serif italic font-normal text-[clamp(2.5rem,9vw,8.6rem)] text-[#FF3B1F] mr-3 sm:mr-5">
                 &amp; Motion
               </span>
-              <span className="font-display font-extrabold uppercase text-[clamp(2rem,7.8vw,7.4rem)] tracking-[-0.04em] text-[#B4E1E2]">
+              <span className="font-display font-extrabold uppercase text-[clamp(2rem,7.8vw,7.4rem)] tracking-[-0.04em] text-[#E4ECE5]">
                 DESIGNER
               </span>
             </span>
@@ -148,15 +148,15 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
         </div>
 
         {/* Asymmetric Architectural Bottom Deck */}
-        <div className="pt-8 border-t border-[#B4E1E2]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="pt-8 border-t border-[#E4ECE5]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           {/* Left 7 Cols: Manifesto + Direct Recruiter Actions */}
           <div className="lg:col-span-7 space-y-6">
-            <p className="max-w-2xl text-sm sm:text-base text-[#B4E1E2]/80 font-light leading-relaxed">
+            <p className="max-w-2xl text-sm sm:text-base text-[#E4ECE5]/80 font-light leading-relaxed">
               Spécialisé sur <strong className="text-[#FFBC42] font-semibold">Adobe After Effects</strong>{' '}
               et <strong className="text-[#73D2DE] font-semibold">Premiere Pro</strong>, déjà
               opérationnel en auto-entreprise depuis 2025 et formé à la rigueur logique (Licence
               Maths &amp; Info). J&apos;apporte rythme, motion design et fiabilité à vos productions
-              vidéo <strong className="text-[#B4E1E2] font-semibold">3 jours par semaine</strong>.
+              vidéo <strong className="text-[#E4ECE5] font-semibold">3 jours par semaine</strong>.
             </p>
 
             {/* Primary Studio CTAs */}
@@ -192,7 +192,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 text-[#B4E1E2]/75 hover:text-[#FFBC42] px-3 py-3.5 font-mono text-xs uppercase tracking-[0.14em] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#E4ECE5]/75 hover:text-[#FFBC42] px-3 py-3.5 font-mono text-xs uppercase tracking-[0.14em] transition-colors"
               >
                 <span>Recruter</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -218,7 +218,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
               <div className="absolute top-2 left-2.5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#73D2DE] font-bold">
                 REEL_01 • 24 FPS
               </div>
-              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between font-mono text-[10px] text-[#B4E1E2]">
+              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between font-mono text-[10px] text-[#E4ECE5]">
                 <span className="text-[#FFBC42] font-semibold">SHOWREEL 2026</span>
                 <Play className="w-3 h-3 fill-current text-[#FF3B1F]" />
               </div>
@@ -265,7 +265,7 @@ const Hero = ({ onOpenShowreel, onOpenCv }) => {
       {/* Bottom 5-Color SMPTE Calibration Bar + 35mm Sprocket Strip */}
       <div className="relative z-10 w-full">
         <div className="w-full h-1 palette-bar" aria-hidden="true" />
-        <div className="w-full border-b border-[#B4E1E2]/12 bg-[#0C0A0E] py-2.5 px-5 sm:px-8 flex items-center justify-between gap-4">
+        <div className="w-full border-b border-[#E4ECE5]/12 bg-[#0C0A0E] py-2.5 px-5 sm:px-8 flex items-center justify-between gap-4">
           <span className="font-mono text-[9.5px] uppercase tracking-[0.24em] text-[#73D2DE]/80 shrink-0">
             KODAK 5219 — 500T
           </span>

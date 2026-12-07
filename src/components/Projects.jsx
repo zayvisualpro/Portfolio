@@ -52,12 +52,12 @@ const Projects = ({ onSelectProject }) => {
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 relative z-10">
         {/* Editorial Section Masthead */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-14 border-b border-[#B4E1E2]/15 reveal-init">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-14 border-b border-[#E4ECE5]/15 reveal-init">
           <div className="lg:col-span-8">
             <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#FFBC42] font-semibold block mb-3">
               02 // PROJETS SÉLECTIONNÉS
             </span>
-            <h2 className="font-display font-extrabold uppercase text-[clamp(2rem,5.5vw,4.5rem)] tracking-[-0.035em] text-[#B4E1E2] leading-[0.92]">
+            <h2 className="font-display font-extrabold uppercase text-[clamp(2rem,5.5vw,4.5rem)] tracking-[-0.035em] text-[#E4ECE5] leading-[0.92]">
               PLAN-CONTACT{' '}
               <span className="font-serif italic font-normal lowercase tracking-normal text-[#FF3B1F]">
                 &amp; Showreel
@@ -66,7 +66,7 @@ const Projects = ({ onSelectProject }) => {
           </div>
 
           <div className="lg:col-span-4 lg:text-right">
-            <p className="text-xs sm:text-sm text-[#B4E1E2]/68 font-light leading-relaxed mb-4">
+            <p className="text-xs sm:text-sm text-[#E4ECE5]/68 font-light leading-relaxed mb-4">
               Chaque plan s&apos;ouvre en salle de projection cinéma (16:9 ou moniteur vertical
               9:16) avec le détail du travail effectué en post-production.
             </p>
@@ -77,7 +77,7 @@ const Projects = ({ onSelectProject }) => {
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                   viewMode === 'grid'
                     ? 'bg-[#73D2DE] text-[#080709] font-bold'
-                    : 'text-[#B4E1E2]/65 hover:text-[#73D2DE]'
+                    : 'text-[#E4ECE5]/65 hover:text-[#73D2DE]'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -89,7 +89,7 @@ const Projects = ({ onSelectProject }) => {
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                   viewMode === 'index'
                     ? 'bg-[#73D2DE] text-[#080709] font-bold'
-                    : 'text-[#B4E1E2]/65 hover:text-[#73D2DE]'
+                    : 'text-[#E4ECE5]/65 hover:text-[#73D2DE]'
                 }`}
               >
                 <List className="w-3.5 h-3.5" />
@@ -100,13 +100,13 @@ const Projects = ({ onSelectProject }) => {
         </div>
 
         {/* FLAGSHIP ANAMORPHIC 35MM SHOWREEL 2026 SHOWCASE */}
-        <div className="mb-16 border border-[#B4E1E2]/18 bg-[#100D11] reveal-init">
+        <div className="mb-16 border border-[#E4ECE5]/18 bg-[#100D11] reveal-init">
           <div className="w-full h-1 palette-bar" aria-hidden="true" />
-          <div className="px-4 sm:px-6 py-2.5 border-b border-[#B4E1E2]/12 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.22em] text-[#B4E1E2]/60 uppercase">
+          <div className="px-4 sm:px-6 py-2.5 border-b border-[#E4ECE5]/12 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.22em] text-[#E4ECE5]/60 uppercase">
             <div className="flex items-center gap-3">
               <span className="text-[#FF3B1F] font-bold">FRAME 00A</span>
               <span>•</span>
-              <span className="text-[#B4E1E2]">BANDE DÉMO OFFICIELLE 2026</span>
+              <span className="text-[#E4ECE5]">BANDE DÉMO OFFICIELLE 2026</span>
             </div>
             <div className="flex items-center gap-3">
               <span className="text-[#73D2DE]">{showreel.fps}</span>
@@ -121,7 +121,7 @@ const Projects = ({ onSelectProject }) => {
               type="button"
               data-cursor="play"
               onClick={() => onSelectProject(showreel)}
-              className="lg:col-span-8 relative aspect-video lg:aspect-[21/10] bg-black overflow-hidden text-left group cursor-pointer border-b lg:border-b-0 lg:border-r border-[#B4E1E2]/12"
+              className="lg:col-span-8 relative aspect-video lg:aspect-[21/10] bg-black overflow-hidden text-left group cursor-pointer border-b lg:border-b-0 lg:border-r border-[#E4ECE5]/12"
               aria-label="Lancer le Showreel 2026 en plein écran"
             >
               <img
@@ -152,7 +152,7 @@ const Projects = ({ onSelectProject }) => {
                   <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#FFBC42] font-bold block">
                     À REGARDER EN PRIORITÉ
                   </span>
-                  <span className="font-serif italic text-3xl sm:text-5xl text-[#B4E1E2] leading-none">
+                  <span className="font-serif italic text-3xl sm:text-5xl text-[#E4ECE5] leading-none">
                     Showreel 2026
                   </span>
                 </div>
@@ -169,14 +169,14 @@ const Projects = ({ onSelectProject }) => {
                 <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#73D2DE] font-semibold">
                   NOTE D&apos;INTENTION // REEL_01
                 </div>
-                <p className="text-sm text-[#B4E1E2]/80 font-light leading-relaxed">
+                <p className="text-sm text-[#E4ECE5]/80 font-light leading-relaxed">
                   {showreel.description}
                 </p>
                 <div className="p-4 border-l-2 border-[#FFBC42] bg-[#8F2D56]/18">
                   <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFBC42] font-bold mb-1">
                     Intérêt Recruteur
                   </span>
-                  <p className="text-xs text-[#B4E1E2]/88 font-light leading-relaxed">
+                  <p className="text-xs text-[#E4ECE5]/88 font-light leading-relaxed">
                     {showreel.recruiterImpact}
                   </p>
                 </div>
@@ -192,7 +192,7 @@ const Projects = ({ onSelectProject }) => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 pt-4 border-t border-[#B4E1E2]/12">
+              <div className="flex items-center gap-2.5 pt-4 border-t border-[#E4ECE5]/12">
                 <button
                   type="button"
                   data-cursor="play"
@@ -217,7 +217,7 @@ const Projects = ({ onSelectProject }) => {
         </div>
 
         {/* Category Filter Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-5 border-b border-[#B4E1E2]/12 reveal-init">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-5 border-b border-[#E4ECE5]/12 reveal-init">
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => {
               const isSelected = filter === cat;
@@ -233,14 +233,14 @@ const Projects = ({ onSelectProject }) => {
                       ? {
                           backgroundColor: catColor,
                           borderColor: catColor,
-                          color: catColor === '#8F2D56' || catColor === '#218380' ? '#B4E1E2' : '#080709',
+                          color: catColor === '#8F2D56' || catColor === '#218380' ? '#E4ECE5' : '#080709',
                         }
                       : undefined
                   }
                   className={`inline-flex items-center gap-2 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] border transition-all cursor-pointer ${
                     isSelected
                       ? 'font-bold'
-                      : 'bg-transparent border-[#B4E1E2]/15 text-[#B4E1E2]/65 hover:border-[#FFBC42] hover:text-[#B4E1E2]'
+                      : 'bg-transparent border-[#E4ECE5]/15 text-[#E4ECE5]/65 hover:border-[#FFBC42] hover:text-[#E4ECE5]'
                   }`}
                 >
                   <span>{cat}</span>
@@ -271,13 +271,13 @@ const Projects = ({ onSelectProject }) => {
                 >
                   <div>
                     {/* Top Frame Number Bar */}
-                    <div className="px-4 py-2.5 border-b border-[#B4E1E2]/10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#B4E1E2]/55 bg-[#0C0A0E]">
+                    <div className="px-4 py-2.5 border-b border-[#E4ECE5]/10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#E4ECE5]/55 bg-[#0C0A0E]">
                       <div className="flex items-center gap-2.5">
                         <span className="font-bold" style={{ color: accent }}>
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <span>{project.code}</span>
-                        <span className="text-[#B4E1E2]/20">/</span>
+                        <span className="text-[#E4ECE5]/20">/</span>
                         <span className="text-[#73D2DE]/80">{project.fps}</span>
                       </div>
                       <span
@@ -350,11 +350,11 @@ const Projects = ({ onSelectProject }) => {
                         </div>
                       </div>
 
-                      <h3 className="font-serif italic text-3xl sm:text-[2.15rem] text-[#B4E1E2] leading-[1.08] mb-3 group-hover:text-[#FFBC42] transition-colors">
+                      <h3 className="font-serif italic text-3xl sm:text-[2.15rem] text-[#E4ECE5] leading-[1.08] mb-3 group-hover:text-[#FFBC42] transition-colors">
                         {project.title}
                       </h3>
 
-                      <p className="text-xs sm:text-[13px] text-[#B4E1E2]/68 font-light leading-relaxed mb-4">
+                      <p className="text-xs sm:text-[13px] text-[#E4ECE5]/68 font-light leading-relaxed mb-4">
                         {project.description}
                       </p>
 
@@ -366,7 +366,7 @@ const Projects = ({ onSelectProject }) => {
                         {project.competencies.map((comp) => (
                           <span
                             key={comp}
-                            className="font-mono text-[9.5px] uppercase tracking-wider px-2 py-0.5 border border-[#B4E1E2]/14 text-[#B4E1E2]/70"
+                            className="font-mono text-[9.5px] uppercase tracking-wider px-2 py-0.5 border border-[#E4ECE5]/14 text-[#E4ECE5]/70"
                           >
                             {comp}
                           </span>
@@ -376,8 +376,8 @@ const Projects = ({ onSelectProject }) => {
                   </div>
 
                   {/* Architectural Footer */}
-                  <div className="px-6 sm:px-7 py-3.5 border-t border-[#B4E1E2]/10 bg-[#0C0A0E] flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
-                    <span className="text-[#B4E1E2]/50 truncate">{project.role}</span>
+                  <div className="px-6 sm:px-7 py-3.5 border-t border-[#E4ECE5]/10 bg-[#0C0A0E] flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
+                    <span className="text-[#E4ECE5]/50 truncate">{project.role}</span>
                     <div className="flex items-center gap-3 shrink-0">
                       <button
                         type="button"
@@ -388,7 +388,7 @@ const Projects = ({ onSelectProject }) => {
                         <span>LIRE</span>
                         <Play className="w-2.5 h-2.5 fill-current" />
                       </button>
-                      <span className="text-[#B4E1E2]/20">/</span>
+                      <span className="text-[#E4ECE5]/20">/</span>
                       <a
                         href={
                           project.isShort
@@ -411,7 +411,7 @@ const Projects = ({ onSelectProject }) => {
         ) : (
           /* VIEW 2: DIRECTOR'S HOVER-PREVIEW INDEX ROSTER */
           <div
-            className="relative border-t border-[#B4E1E2]/18"
+            className="relative border-t border-[#E4ECE5]/18"
             onMouseMove={(e) => setPointer({ x: e.clientX, y: e.clientY })}
             onMouseLeave={() => setHoveredRow(null)}
           >
@@ -424,9 +424,9 @@ const Projects = ({ onSelectProject }) => {
                   data-cursor="play"
                   onMouseEnter={() => setHoveredRow(project)}
                   onClick={() => onSelectProject(project)}
-                  className="w-full text-left py-7 sm:py-9 px-3 sm:px-6 border-b border-[#B4E1E2]/14 hover:bg-[#8F2D56]/18 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center group cursor-pointer"
+                  className="w-full text-left py-7 sm:py-9 px-3 sm:px-6 border-b border-[#E4ECE5]/14 hover:bg-[#8F2D56]/18 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center group cursor-pointer"
                 >
-                  <div className="md:col-span-2 flex items-center gap-3 font-mono text-xs text-[#B4E1E2]/50">
+                  <div className="md:col-span-2 flex items-center gap-3 font-mono text-xs text-[#E4ECE5]/50">
                     <span className="font-bold" style={{ color: accent === '#8F2D56' ? '#FFBC42' : accent }}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
@@ -434,10 +434,10 @@ const Projects = ({ onSelectProject }) => {
                   </div>
 
                   <div className="md:col-span-6">
-                    <h3 className="font-serif italic text-3xl sm:text-5xl text-[#B4E1E2] group-hover:text-[#FFBC42] group-hover:translate-x-2 transition-all duration-300 leading-tight">
+                    <h3 className="font-serif italic text-3xl sm:text-5xl text-[#E4ECE5] group-hover:text-[#FFBC42] group-hover:translate-x-2 transition-all duration-300 leading-tight">
                       {project.shortTitle}
                     </h3>
-                    <p className="text-xs text-[#B4E1E2]/60 font-light mt-1 line-clamp-1">
+                    <p className="text-xs text-[#E4ECE5]/60 font-light mt-1 line-clamp-1">
                       {project.category} — {project.role}
                     </p>
                   </div>
@@ -458,7 +458,7 @@ const Projects = ({ onSelectProject }) => {
                     <span className="text-[#73D2DE] ml-1">{project.isShort ? '9:16' : '16:9'}</span>
                   </div>
 
-                  <div className="md:col-span-2 md:text-right font-mono text-xs uppercase tracking-[0.18em] text-[#B4E1E2]/70 group-hover:text-[#FFBC42] inline-flex md:justify-end items-center gap-2">
+                  <div className="md:col-span-2 md:text-right font-mono text-xs uppercase tracking-[0.18em] text-[#E4ECE5]/70 group-hover:text-[#FFBC42] inline-flex md:justify-end items-center gap-2">
                     <span>PROJECTION</span>
                     <ArrowUpRight className="w-4 h-4 text-[#FF3B1F]" />
                   </div>
@@ -483,7 +483,7 @@ const Projects = ({ onSelectProject }) => {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080709]/85 via-transparent to-transparent" />
-                  <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#B4E1E2]">
+                  <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#E4ECE5]">
                     <span className="text-[#73D2DE]">{hoveredRow.code} • {hoveredRow.fps}</span>
                     <span className="text-[#FF3B1F] font-bold">PLAY ▸</span>
                   </div>
@@ -499,7 +499,7 @@ const Projects = ({ onSelectProject }) => {
             <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#73D2DE] font-bold block mb-1">
               PLAYLIST INTÉGRALE
             </span>
-            <h4 className="font-serif italic text-3xl text-[#B4E1E2]">
+            <h4 className="font-serif italic text-3xl text-[#E4ECE5]">
               Explorer toutes mes réalisations sur YouTube
             </h4>
           </div>

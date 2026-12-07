@@ -153,17 +153,17 @@ const Skills = ({ onSelectProject }) => {
   return (
     <section
       id="skills"
-      className="py-24 sm:py-32 bg-[#080709] text-[#B4E1E2] relative overflow-hidden"
+      className="py-24 sm:py-32 bg-[#080709] text-[#E4ECE5] relative overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 relative z-10">
         {/* Section Masthead */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-16 border-b border-[#B4E1E2]/15 reveal-init">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-16 border-b border-[#E4ECE5]/15 reveal-init">
           <div className="lg:col-span-8">
             <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#73D2DE] font-semibold inline-flex items-center gap-2 mb-3">
               <Sliders className="w-3.5 h-3.5 text-[#218380]" />
               <span>04 // CHAMBRE NOIRE &amp; SAVOIR-FAIRE</span>
             </span>
-            <h2 className="font-display font-extrabold uppercase text-[clamp(2rem,5.5vw,4.5rem)] tracking-[-0.035em] text-[#B4E1E2] leading-[0.92]">
+            <h2 className="font-display font-extrabold uppercase text-[clamp(2rem,5.5vw,4.5rem)] tracking-[-0.035em] text-[#E4ECE5] leading-[0.92]">
               OUTILS{' '}
               <span className="font-serif italic font-normal lowercase tracking-normal text-[#FFBC42]">
                 &amp; Labo Post-Prod
@@ -171,7 +171,7 @@ const Skills = ({ onSelectProject }) => {
             </h2>
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <p className="text-xs sm:text-sm text-[#B4E1E2]/68 font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#E4ECE5]/68 font-light leading-relaxed">
               Testez ci-dessous le moniteur interactif d&apos;étalonnage et découvrez mes logiciels
               phares reliés directement à leurs preuves vidéo.
             </p>
@@ -180,10 +180,10 @@ const Skills = ({ onSelectProject }) => {
 
         {/* INTERACTIVE COLOR-GRADING BEFORE / AFTER DARKROOM LAB */}
         <div className="mb-16 border border-[#218380]/55 bg-[#100D11] reveal-init">
-          <div className="px-4 sm:px-6 py-3 border-b border-[#B4E1E2]/12 bg-[#0B090C] flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em]">
+          <div className="px-4 sm:px-6 py-3 border-b border-[#E4ECE5]/12 bg-[#0B090C] flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em]">
             <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 bg-[#73D2DE]" />
-              <span className="text-[#B4E1E2] font-bold">LABO ÉTALONNAGE INTERACTIF</span>
+              <span className="text-[#E4ECE5] font-bold">LABO ÉTALONNAGE INTERACTIF</span>
               <span className="hidden md:inline text-[#FFBC42]">— GLISSEZ LE CURSEUR</span>
             </div>
 
@@ -195,8 +195,8 @@ const Skills = ({ onSelectProject }) => {
                   onClick={() => setActiveLabIdx(idx)}
                   className={`px-3 py-1 border text-[9.5px] tracking-[0.15em] transition-colors cursor-pointer ${
                     activeLabIdx === idx
-                      ? 'bg-[#218380] border-[#73D2DE] text-[#B4E1E2] font-bold'
-                      : 'border-[#B4E1E2]/15 text-[#B4E1E2]/60 hover:text-[#73D2DE]'
+                      ? 'bg-[#218380] border-[#73D2DE] text-[#E4ECE5] font-bold'
+                      : 'border-[#E4ECE5]/15 text-[#E4ECE5]/60 hover:text-[#73D2DE]'
                   }`}
                 >
                   {sample.code}
@@ -207,7 +207,7 @@ const Skills = ({ onSelectProject }) => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Interactive Draggable Split-Screen Monitor */}
-            <div className="lg:col-span-8 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#B4E1E2]/12 bg-[#080709]">
+            <div className="lg:col-span-8 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#E4ECE5]/12 bg-[#080709]">
               <div
                 ref={labRef}
                 data-cursor="drag"
@@ -221,7 +221,7 @@ const Skills = ({ onSelectProject }) => {
                 onTouchStart={(e) => {
                   if (e.touches[0]) updateSliderFromClientX(e.touches[0].clientX);
                 }}
-                className="relative aspect-video w-full overflow-hidden border border-[#B4E1E2]/20 select-none cursor-ew-resize bg-black"
+                className="relative aspect-video w-full overflow-hidden border border-[#E4ECE5]/20 select-none cursor-ew-resize bg-black"
                 role="slider"
                 aria-label="Comparateur étalonnage avant et après"
                 aria-valuemin={6}
@@ -273,7 +273,7 @@ const Skills = ({ onSelectProject }) => {
                 </div>
 
                 {/* Bottom Live LUT Readout */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[#B4E1E2]/85 bg-[#080709]/80 px-3 py-1.5 border border-[#B4E1E2]/12 pointer-events-none">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[#E4ECE5]/85 bg-[#080709]/80 px-3 py-1.5 border border-[#E4ECE5]/12 pointer-events-none">
                   <span>{currentSample.label}</span>
                   <span className="text-[#73D2DE] hidden sm:inline">LUT : {currentSample.lut}</span>
                   <span className="text-[#FFBC42]">SPLIT {Math.round(sliderPos)}%</span>
@@ -287,10 +287,10 @@ const Skills = ({ onSelectProject }) => {
                 <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#73D2DE] font-semibold block">
                   SENS DU DÉTAIL VISUEL
                 </span>
-                <h3 className="font-serif italic text-3xl sm:text-4xl text-[#B4E1E2] leading-tight">
+                <h3 className="font-serif italic text-3xl sm:text-4xl text-[#E4ECE5] leading-tight">
                   Colorimétrie &amp; Finition Studio
                 </h3>
-                <p className="text-xs sm:text-sm text-[#B4E1E2]/72 font-light leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#E4ECE5]/72 font-light leading-relaxed">
                   Un bon montage ne s&apos;arrête pas au cut. J&apos;accorde un soin particulier à
                   l&apos;équilibre des teintes de peau, au contraste cinéma, à la lisibilité des
                   animations et à la cohérence sonore sur chaque livrable.
@@ -298,16 +298,16 @@ const Skills = ({ onSelectProject }) => {
 
                 {/* Colorist Wheels using Antony's Exact Palette */}
                 <div className="grid grid-cols-3 gap-2 pt-2 font-mono text-[9px] uppercase tracking-wider text-center">
-                  <div className="p-3 border border-[#B4E1E2]/12 bg-[#080709]">
-                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#B4E1E2]/30 bg-[conic-gradient(from_0deg,#FFBC42,#8F2D56,#FF3B1F,#218380,#73D2DE,#FFBC42)] opacity-90" />
+                  <div className="p-3 border border-[#E4ECE5]/12 bg-[#080709]">
+                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#E4ECE5]/30 bg-[conic-gradient(from_0deg,#FFBC42,#8F2D56,#FF3B1F,#218380,#73D2DE,#FFBC42)] opacity-90" />
                     <span className="text-[#73D2DE]">LIFT</span>
                   </div>
-                  <div className="p-3 border border-[#B4E1E2]/12 bg-[#080709]">
-                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#B4E1E2]/30 bg-[conic-gradient(from_120deg,#FFBC42,#8F2D56,#FF3B1F,#218380,#73D2DE,#FFBC42)] opacity-90" />
+                  <div className="p-3 border border-[#E4ECE5]/12 bg-[#080709]">
+                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#E4ECE5]/30 bg-[conic-gradient(from_120deg,#FFBC42,#8F2D56,#FF3B1F,#218380,#73D2DE,#FFBC42)] opacity-90" />
                     <span className="text-[#FFBC42]">GAMMA</span>
                   </div>
-                  <div className="p-3 border border-[#B4E1E2]/12 bg-[#080709]">
-                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#B4E1E2]/30 bg-[conic-gradient(from_240deg,#FFBC42,#8F2D56,#FF3B1F,#218380,#73D2DE,#FFBC42)] opacity-90" />
+                  <div className="p-3 border border-[#E4ECE5]/12 bg-[#080709]">
+                    <div className="w-8 h-8 rounded-full mx-auto mb-2 border border-[#E4ECE5]/30 bg-[conic-gradient(from_240deg,#FFBC42,#8F2D56,#FF3B1F,#218380,#73D2DE,#FFBC42)] opacity-90" />
                     <span className="text-[#FF3B1F]">GAIN</span>
                   </div>
                 </div>
@@ -317,7 +317,7 @@ const Skills = ({ onSelectProject }) => {
                   {SWATCHES.map((s) => (
                     <div key={s.hex} className="text-center">
                       <div className="h-3 w-full" style={{ backgroundColor: s.hex }} />
-                      <span className="block font-mono text-[8px] text-[#B4E1E2]/45 mt-1">
+                      <span className="block font-mono text-[8px] text-[#E4ECE5]/45 mt-1">
                         {s.name}
                       </span>
                     </div>
@@ -325,7 +325,7 @@ const Skills = ({ onSelectProject }) => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#B4E1E2]/12 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#B4E1E2]/55">
+              <div className="pt-4 border-t border-[#E4ECE5]/12 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#E4ECE5]/55">
                 <span>GLISSEZ À GAUCHE / DROITE</span>
                 <button
                   type="button"
@@ -352,7 +352,7 @@ const Skills = ({ onSelectProject }) => {
               className="editorial-frame p-7 sm:p-8 flex flex-col justify-between reveal-init"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#B4E1E2]/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#E4ECE5]/10">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className="font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 border font-semibold"
@@ -385,12 +385,12 @@ const Skills = ({ onSelectProject }) => {
 
                 <div className="flex items-center gap-4 mb-4">
                   {sw.icon}
-                  <h3 className="font-serif italic text-3xl sm:text-4xl text-[#B4E1E2]">
+                  <h3 className="font-serif italic text-3xl sm:text-4xl text-[#E4ECE5]">
                     {sw.name}
                   </h3>
                 </div>
 
-                <p className="text-xs sm:text-[13.5px] text-[#B4E1E2]/72 font-light leading-relaxed mb-5">
+                <p className="text-xs sm:text-[13.5px] text-[#E4ECE5]/72 font-light leading-relaxed mb-5">
                   {sw.desc}
                 </p>
 
@@ -398,7 +398,7 @@ const Skills = ({ onSelectProject }) => {
                   {sw.capabilities.map((cap) => (
                     <span
                       key={cap}
-                      className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#B4E1E2]/15 text-[#B4E1E2]/82"
+                      className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#E4ECE5]/15 text-[#E4ECE5]/82"
                     >
                       {cap}
                     </span>
@@ -408,15 +408,15 @@ const Skills = ({ onSelectProject }) => {
 
               <div className="space-y-4">
                 {/* NLE Keyframe Diamond Mastery Track (Zero Percentages) */}
-                <div className="pt-5 border-t border-[#B4E1E2]/10 space-y-2.5">
+                <div className="pt-5 border-t border-[#E4ECE5]/10 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                    <span className="text-[#B4E1E2]/50">{sw.statusNote}</span>
+                    <span className="text-[#E4ECE5]/50">{sw.statusNote}</span>
                     <span className="font-bold" style={{ color: sw.accentColor }}>
                       {sw.masteryTitle}
                     </span>
                   </div>
 
-                  <div className="relative w-full bg-[#B4E1E2]/10 h-2 flex items-center">
+                  <div className="relative w-full bg-[#E4ECE5]/10 h-2 flex items-center">
                     <div
                       className="h-full"
                       style={{
@@ -444,9 +444,9 @@ const Skills = ({ onSelectProject }) => {
                     type="button"
                     data-cursor="play"
                     onClick={() => onSelectProject(sw.proofProject)}
-                    className="w-full flex items-center justify-between gap-3 px-4 py-3 border border-[#B4E1E2]/15 hover:border-[#FFBC42] bg-[#0B090C] text-left transition-colors cursor-pointer group"
+                    className="w-full flex items-center justify-between gap-3 px-4 py-3 border border-[#E4ECE5]/15 hover:border-[#FFBC42] bg-[#0B090C] text-left transition-colors cursor-pointer group"
                   >
-                    <span className="text-xs text-[#B4E1E2]/85 group-hover:text-[#B4E1E2] truncate">
+                    <span className="text-xs text-[#E4ECE5]/85 group-hover:text-[#E4ECE5] truncate">
                       {sw.proofLabel}
                     </span>
                     <span
@@ -464,13 +464,13 @@ const Skills = ({ onSelectProject }) => {
         </div>
 
         {/* INTERACTIVE 5-STEP POST-PRODUCTION PIPELINE (ALL 5 PALETTE COLORS IN ORDER!) */}
-        <div className="border border-[#B4E1E2]/15 bg-[#100D11] p-6 sm:p-9 mb-14 reveal-init">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#B4E1E2]/12">
+        <div className="border border-[#E4ECE5]/15 bg-[#100D11] p-6 sm:p-9 mb-14 reveal-init">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#E4ECE5]/12">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FFBC42] font-bold block mb-1">
                 CHAÎNE DE PRODUCTION COMPLÈTE
               </span>
-              <h3 className="font-serif italic text-3xl sm:text-4xl text-[#B4E1E2]">
+              <h3 className="font-serif italic text-3xl sm:text-4xl text-[#E4ECE5]">
                 Du Dérushage au Master Final
               </h3>
             </div>
@@ -489,7 +489,7 @@ const Skills = ({ onSelectProject }) => {
                         ? {
                             backgroundColor: s.color,
                             borderColor: s.color,
-                            color: darkText ? '#080709' : '#B4E1E2',
+                            color: darkText ? '#080709' : '#E4ECE5',
                           }
                         : { borderColor: `${s.color}55`, color: s.color }
                     }
@@ -502,7 +502,7 @@ const Skills = ({ onSelectProject }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#B4E1E2]/12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#E4ECE5]/12">
             {PIPELINE_STEPS.map((item, idx) => {
               const isSelected = activePipeStep === idx;
               return (
@@ -513,7 +513,7 @@ const Skills = ({ onSelectProject }) => {
                     backgroundColor: isSelected ? `${item.color}1C` : '#0B090C',
                     borderTop: isSelected ? `3px solid ${item.color}` : '3px solid transparent',
                   }}
-                  className="p-5 border-r border-b border-[#B4E1E2]/12 transition-all"
+                  className="p-5 border-r border-b border-[#E4ECE5]/12 transition-all"
                 >
                   <span
                     className="font-display font-extrabold text-2xl block mb-3"
@@ -521,10 +521,10 @@ const Skills = ({ onSelectProject }) => {
                   >
                     {item.step}
                   </span>
-                  <h4 className="font-serif italic text-2xl text-[#B4E1E2] leading-tight mb-2">
+                  <h4 className="font-serif italic text-2xl text-[#E4ECE5] leading-tight mb-2">
                     {item.title}
                   </h4>
-                  <p className="text-xs text-[#B4E1E2]/68 font-light leading-relaxed">
+                  <p className="text-xs text-[#E4ECE5]/68 font-light leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -537,7 +537,7 @@ const Skills = ({ onSelectProject }) => {
             {expertises.map((item) => (
               <span
                 key={item}
-                className="font-mono text-[10px] uppercase tracking-[0.12em] px-3 py-1.5 border border-[#B4E1E2]/14 text-[#B4E1E2]/78 hover:border-[#73D2DE] hover:text-[#73D2DE] transition-colors"
+                className="font-mono text-[10px] uppercase tracking-[0.12em] px-3 py-1.5 border border-[#E4ECE5]/14 text-[#E4ECE5]/78 hover:border-[#73D2DE] hover:text-[#73D2DE] transition-colors"
               >
                 {item}
               </span>
@@ -546,8 +546,8 @@ const Skills = ({ onSelectProject }) => {
         </div>
 
         {/* SOFT SKILLS, LANGUAGES & INTERESTS */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#B4E1E2]/15 bg-[#100D11] reveal-init">
-          <div className="lg:col-span-7 p-7 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#B4E1E2]/15">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E4ECE5]/15 bg-[#100D11] reveal-init">
+          <div className="lg:col-span-7 p-7 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#E4ECE5]/15">
             <h4 className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#FFBC42] font-bold mb-5">
               QUALITÉS &amp; SAVOIR-ÊTRE EN ÉQUIPE
             </h4>
@@ -555,7 +555,7 @@ const Skills = ({ onSelectProject }) => {
               {softSkills.map((skill) => (
                 <div
                   key={skill}
-                  className="flex items-center gap-2.5 p-3 border border-[#B4E1E2]/10 bg-[#080709] text-xs text-[#B4E1E2]/85"
+                  className="flex items-center gap-2.5 p-3 border border-[#E4ECE5]/10 bg-[#080709] text-xs text-[#E4ECE5]/85"
                 >
                   <Check className="w-3.5 h-3.5 text-[#73D2DE] shrink-0" />
                   <span>{skill}</span>
@@ -570,16 +570,16 @@ const Skills = ({ onSelectProject }) => {
                 <Globe className="w-3.5 h-3.5" />
                 <span>Langues</span>
               </span>
-              <p className="text-sm font-semibold text-[#B4E1E2]">Français — Natif</p>
-              <p className="text-xs text-[#B4E1E2]/68 font-light mt-1">Anglais — Niveau B2</p>
+              <p className="text-sm font-semibold text-[#E4ECE5]">Français — Natif</p>
+              <p className="text-xs text-[#E4ECE5]/68 font-light mt-1">Anglais — Niveau B2</p>
             </div>
             <div>
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFBC42] font-bold mb-3">
                 <Clapperboard className="w-3.5 h-3.5" />
                 <span>Passions</span>
               </span>
-              <p className="text-sm font-semibold text-[#B4E1E2]">Cinéma &amp; Réalisation</p>
-              <p className="text-xs text-[#B4E1E2]/68 font-light mt-1 inline-flex items-center gap-1.5">
+              <p className="text-sm font-semibold text-[#E4ECE5]">Cinéma &amp; Réalisation</p>
+              <p className="text-xs text-[#E4ECE5]/68 font-light mt-1 inline-flex items-center gap-1.5">
                 <Dumbbell className="w-3.5 h-3.5 text-[#FF3B1F]" />
                 <span>Pratique Sportive</span>
               </p>

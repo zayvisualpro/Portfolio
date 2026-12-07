@@ -16,7 +16,7 @@
   /* Darkroom & Archival Neutrals */
   --color-obsidian: #080709;
   --color-darkroom: #110E12;
-  --color-paper: #B4E1E2;
+  --color-paper: #E4ECE5;
   --color-ink: #0C0A0D;
 }
 
@@ -29,7 +29,7 @@
 
   body {
     background-color: var(--color-obsidian);
-    color: #B4E1E2;
+    color: #E4ECE5;
     font-family: var(--font-sans);
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
@@ -103,7 +103,7 @@
 
 /* Archival Print Paper Fine Texture */
 .paper-grain {
-  background-color: #B4E1E2;
+  background-color: #E4ECE5;
   background-image: radial-gradient(rgba(143, 45, 86, 0.06) 1px, transparent 0);
   background-size: 24px 24px;
 }
@@ -112,7 +112,7 @@
 .editorial-frame {
   position: relative;
   background: #100D11;
-  border: 1px solid rgba(180, 225, 226, 0.13);
+  border: 1px solid rgba(228, 236, 229, 0.13);
   transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
