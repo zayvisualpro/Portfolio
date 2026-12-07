@@ -9,6 +9,8 @@ import {
   MapPin,
   ArrowUpRight,
   Play,
+  Loader2,
+  AlertCircle,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -45,15 +47,36 @@ const TICKER_ITEMS = [
   'ENTRETIENS IMMÉDIATS',
 ];
 
+const copyTextSafe = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }
+};
+
 const Contact = ({ onOpenCv }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState(TOPICS[0]);
+  const [senderEmail, setSenderEmail] = useState('');
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [submitStatus, setSubmitStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const [feedbackMsg, setFeedbackMsg] = useState('');
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PROFILE.email);
+  const handleCopyEmail = async () => {
+    await copyTextSafe(PROFILE.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2400);
   };
@@ -70,19 +93,79 @@ const Contact = ({ onOpenCv }) => {
     return { subject, bodyText };
   };
 
-  const handleOpenMailClient = (e) => {
+  const { subject: liveSubject, bodyText: liveBody } = buildEmailPayload();
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE.email
+  )}&su=${encodeURIComponent(liveSubject)}&body=${encodeURIComponent(liveBody)}`;
+  const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(
+    PROFILE.email
+  )}&subject=${encodeURIComponent(liveSubject)}&body=${encodeURIComponent(liveBody)}`;
+  const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+    liveSubject
+  )}&body=${encodeURIComponent(liveBody)}`;
+
+  const handleSubmitForm = async (e) => {
     e.preventDefault();
-    const { subject, bodyText } = buildEmailPayload();
-    const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(bodyText)}`;
-    window.location.href = mailtoUrl;
+    if (honeypot) return;
+
+    if (!senderEmail.trim()) {
+      setSubmitStatus('error');
+      setFeedbackMsg(
+        'Indiquez votre adresse email pour envoyer directement depuis le site, ou utilisez Gmail / Outlook ci-dessous.'
+      );
+      return;
+    }
+
+    setSubmitStatus('sending');
+    setFeedbackMsg('');
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: liveSubject,
+          _replyto: senderEmail.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          _url: 'https://zayvisualpro.github.io/Portfolio/',
+          Sujet: selectedTopic.label,
+          Email_Recruteur: senderEmail.trim(),
+          Entreprise: company.trim() || 'Non précisée',
+          Message: liveBody,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        setSubmitStatus('success');
+        setFeedbackMsg(
+          'Votre message a bien été transmis à Antony Raimbault. Réponse rapide sous 24h.'
+        );
+        setSenderEmail('');
+        setCompany('');
+        setMessage('');
+      } else {
+        setSubmitStatus('error');
+        setFeedbackMsg(
+          "L'envoi direct nécessite l'activation initiale ou a été bloqué par votre navigateur. Utilisez Gmail ou Outlook ci-dessous en 1 clic."
+        );
+      }
+    } catch {
+      setSubmitStatus('error');
+      setFeedbackMsg(
+        "Impossible de joindre le serveur d'envoi direct. Cliquez sur Gmail ou Outlook ci-dessous pour envoyer votre message pré-rempli."
+      );
+    }
   };
 
-  const handleCopyDraft = () => {
-    const { subject, bodyText } = buildEmailPayload();
-    const fullText = `À : ${PROFILE.email}\nObjet : ${subject}\n\n${bodyText}`;
-    navigator.clipboard.writeText(fullText);
+  const handleCopyDraft = async () => {
+    const fullText = `À : ${PROFILE.email}\nObjet : ${liveSubject}\n\n${liveBody}`;
+    await copyTextSafe(fullText);
     setCopiedMessage(true);
     setTimeout(() => setCopiedMessage(false), 2600);
   };
@@ -121,8 +204,8 @@ const Contact = ({ onOpenCv }) => {
           </h2>
           <p className="mt-6 max-w-xl text-sm sm:text-base text-[#E4ECE5]/72 font-light leading-relaxed">
             Vous recherchez un alternant fiable, créatif et opérationnel dès le premier jour sur
-            After Effects &amp; Premiere Pro ? Échangeons par email pour convenir d&apos;un
-            entretien.
+            After Effects &amp; Premiere Pro ? Envoyez-moi un message directement ci-dessous ou par
+            email.
           </p>
         </div>
 
@@ -150,10 +233,12 @@ const Contact = ({ onOpenCv }) => {
 
               <div className="flex flex-wrap gap-2.5">
                 <a
-                  href={`mailto:${PROFILE.email}`}
+                  href={gmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#FF3B1F] hover:bg-[#FFBC42] text-[#080709] px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors"
                 >
-                  <span>Écrire un email</span>
+                  <span>Écrire via Gmail</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <button
@@ -240,23 +325,35 @@ const Contact = ({ onOpenCv }) => {
             </a>
           </div>
 
-          {/* Right 7 Cols: 30-Second Recruiter Message Composer */}
+          {/* Right 7 Cols: Direct Working Recruiter Contact Form + Webmail Shortcuts */}
           <form
-            onSubmit={handleOpenMailClient}
+            onSubmit={handleSubmitForm}
             className="lg:col-span-7 editorial-frame border-t-2 border-t-[#218380] p-6 sm:p-9 flex flex-col justify-between gap-6 reveal-init"
             style={{ transitionDelay: '100ms' }}
           >
+            {/* Anti-spam honeypot */}
+            <input
+              type="text"
+              name="_honey"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+
             <div className="space-y-5">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#73D2DE] font-bold block mb-1.5">
-                  COMPOSITEUR RAPIDE RECRUTEUR
+                  FORMULAIRE RECRUTEUR DIRECT
                 </span>
                 <h3 className="font-serif italic text-3xl sm:text-4xl text-[#E4ECE5]">
                   Proposer un entretien en 30 secondes
                 </h3>
                 <p className="text-xs text-[#E4ECE5]/58 font-light mt-1">
-                  Choisissez un objet : votre message s&apos;ouvre pré-rempli dans votre messagerie
-                  ou se copie en un clic.
+                  Envoyez votre message directement depuis cette page ou ouvrez-le pré-rempli dans
+                  Gmail / Outlook.
                 </p>
               </div>
 
@@ -286,22 +383,45 @@ const Contact = ({ onOpenCv }) => {
                 </div>
               </div>
 
-              {/* Company Input */}
-              <div>
-                <label
-                  htmlFor="recruiter-company"
-                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#E4ECE5]/55 mb-1.5"
-                >
-                  Studio / Agence / Entreprise (optionnel)
-                </label>
-                <input
-                  id="recruiter-company"
-                  type="text"
-                  value={company}
-                  onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Ex. Boîte de production Paris, Agence Média..."
-                  className="w-full px-4 py-3 bg-[#080709] border border-[#E4ECE5]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#E4ECE5] placeholder:text-[#E4ECE5]/30 transition-colors"
-                />
+              {/* Email + Company Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="recruiter-email"
+                    className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#E4ECE5]/55 mb-1.5"
+                  >
+                    Votre email professionnel *
+                  </label>
+                  <input
+                    id="recruiter-email"
+                    type="email"
+                    required
+                    value={senderEmail}
+                    onChange={(e) => {
+                      setSenderEmail(e.target.value);
+                      if (submitStatus !== 'idle') setSubmitStatus('idle');
+                    }}
+                    placeholder="prenom@entreprise.fr"
+                    className="w-full px-4 py-3 bg-[#080709] border border-[#E4ECE5]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#E4ECE5] placeholder:text-[#E4ECE5]/30 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="recruiter-company"
+                    className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#E4ECE5]/55 mb-1.5"
+                  >
+                    Studio / Agence / Entreprise
+                  </label>
+                  <input
+                    id="recruiter-company"
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="Ex. Boîte de prod, Agence Média..."
+                    className="w-full px-4 py-3 bg-[#080709] border border-[#E4ECE5]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#E4ECE5] placeholder:text-[#E4ECE5]/30 transition-colors"
+                  />
+                </div>
               </div>
 
               {/* Message Textarea */}
@@ -310,7 +430,7 @@ const Contact = ({ onOpenCv }) => {
                   htmlFor="recruiter-message"
                   className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#E4ECE5]/55 mb-1.5"
                 >
-                  Message ou créneau d&apos;entretien (optionnel)
+                  Message ou créneau d&apos;entretien
                 </label>
                 <textarea
                   id="recruiter-message"
@@ -321,38 +441,95 @@ const Contact = ({ onOpenCv }) => {
                   className="w-full px-4 py-3 bg-[#080709] border border-[#E4ECE5]/18 focus:border-[#73D2DE] focus:outline-none text-xs sm:text-sm text-[#E4ECE5] placeholder:text-[#E4ECE5]/30 transition-colors resize-none"
                 />
               </div>
+
+              {/* Live Status Feedback Banner */}
+              {submitStatus === 'success' && (
+                <div className="p-4 border border-[#73D2DE] bg-[#218380]/25 text-xs text-[#E4ECE5] flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#FFBC42] shrink-0 mt-0.5" />
+                  <span>{feedbackMsg}</span>
+                </div>
+              )}
+
+              {submitStatus === 'error' && (
+                <div className="p-4 border border-[#FF3B1F] bg-[#FF3B1F]/15 text-xs text-[#E4ECE5] flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-[#FFBC42] shrink-0 mt-0.5" />
+                  <span>{feedbackMsg}</span>
+                </div>
+              )}
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <button
-                type="submit"
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-[#FF3B1F] hover:bg-[#FFBC42] text-[#080709] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer"
-              >
-                <Send className="w-3.5 h-3.5" />
-                <span>Ouvrir mon email pré-rempli</span>
-              </button>
+            {/* Primary Send + Instant Webmail / Copy Alternatives */}
+            <div className="space-y-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={submitStatus === 'sending'}
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#FF3B1F] hover:bg-[#FFBC42] disabled:opacity-60 text-[#080709] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer"
+                >
+                  {submitStatus === 'sending' ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>Envoi en cours...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Envoyer le message</span>
+                    </>
+                  )}
+                </button>
 
-              <button
-                type="button"
-                onClick={handleCopyDraft}
-                className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 font-mono text-xs uppercase tracking-wider border transition-colors cursor-pointer ${
-                  copiedMessage
-                    ? 'bg-[#FFBC42] border-[#FFBC42] text-[#080709] font-bold'
-                    : 'border-[#73D2DE]/45 hover:border-[#73D2DE] text-[#73D2DE]'
-                }`}
-              >
-                {copiedMessage ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" />
-                    <span>Message copié</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copier le texte</span>
-                  </>
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleCopyDraft}
+                  className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 font-mono text-xs uppercase tracking-wider border transition-colors cursor-pointer ${
+                    copiedMessage
+                      ? 'bg-[#FFBC42] border-[#FFBC42] text-[#080709] font-bold'
+                      : 'border-[#73D2DE]/45 hover:border-[#73D2DE] text-[#73D2DE]'
+                  }`}
+                >
+                  {copiedMessage ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Message copié</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copier le texte</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Direct Webmail Open Links (Always visible & reliable on any OS/browser) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E4ECE5]/10 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E4ECE5]/50">
+                <span>Ou ouvrir pré-rempli dans :</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={gmailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 border border-[#E4ECE5]/18 hover:border-[#FFBC42] text-[#E4ECE5]/80 hover:text-[#FFBC42] transition-colors"
+                  >
+                    Gmail ↗
+                  </a>
+                  <a
+                    href={outlookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 border border-[#E4ECE5]/18 hover:border-[#73D2DE] text-[#E4ECE5]/80 hover:text-[#73D2DE] transition-colors"
+                  >
+                    Outlook ↗
+                  </a>
+                  <a
+                    href={mailtoUrl}
+                    className="px-2.5 py-1 border border-[#E4ECE5]/18 hover:border-[#FF3B1F] text-[#E4ECE5]/80 hover:text-[#FF3B1F] transition-colors"
+                  >
+                    App Mail ↗
+                  </a>
+                </div>
+              </div>
             </div>
           </form>
         </div>
