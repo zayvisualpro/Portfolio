@@ -1,14 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { TIMELINE_CHAPTERS } from '../data/portfolioData';
 
-const CHAPTER_PALETTE = {
-  home: '#FF3B1F',
-  projects: '#E5C185',
-  about: '#F2ECE1',
-  skills: '#CF96FD',
-  contact: '#FF3B1F',
-};
-
 const TimelineScrubber = ({ activeSection }) => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [timecode, setTimecode] = useState('00:00:00:00');
@@ -81,24 +73,23 @@ const TimelineScrubber = ({ activeSection }) => {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-50 h-8 bg-[#070605]/95 backdrop-blur-xl border-b border-[#F3EDE2]/12 select-none hidden sm:flex items-center justify-between px-5 lg:px-8 font-mono text-[10px] text-[#F3EDE2]/50"
+      className="fixed top-0 left-0 right-0 z-50 h-8 bg-[#080709]/95 backdrop-blur-xl border-b border-[#F4EFE6]/12 select-none hidden sm:flex items-center justify-between px-5 lg:px-8 font-mono text-[10px] text-[#F4EFE6]/55"
       role="navigation"
       aria-label="Timeline interactive de navigation"
     >
       {/* Left: NLE Sequence Meta */}
-      <div className="flex items-center gap-2.5 shrink-0">
-        <span className="px-1.5 py-0.5 bg-[#FF3B1F]/15 text-[#FF3B1F] font-bold text-[9px] border border-[#FF3B1F]/35">
+      <div className="flex items-center gap-2 shrink-0">
+        <span className="px-1.5 py-0.5 bg-[#218380]/25 text-[#73D2DE] font-bold text-[9px] border border-[#218380]/60">
           V1
         </span>
-        <span className="px-1.5 py-0.5 bg-[#F3EDE2]/8 text-[#F3EDE2]/75 font-semibold text-[9px] border border-[#F3EDE2]/15">
+        <span className="px-1.5 py-0.5 bg-[#8F2D56]/30 text-[#FFBC42] font-bold text-[9px] border border-[#8F2D56]/65">
           A1
         </span>
-        <span className="text-[#F3EDE2]/20">//</span>
-        <span className="text-[#F3EDE2] font-semibold tracking-[0.16em]">BOBINE_2026</span>
-        <span className="hidden xl:inline text-[#F3EDE2]/30">• SCRUBBEZ LA TIMELINE</span>
+        <span className="text-[#F4EFE6]/20">//</span>
+        <span className="text-[#F4EFE6] font-semibold tracking-[0.16em]">BOBINE_2026</span>
       </div>
 
-      {/* Center: Interactive Scrubbable Track */}
+      {/* Center: Interactive 5-Color Scrubbable Track */}
       <div
         ref={trackRef}
         data-cursor="drag"
@@ -108,7 +99,7 @@ const TimelineScrubber = ({ activeSection }) => {
         }}
         onMouseMove={handleTrackHover}
         onMouseLeave={() => setHoverInfo(null)}
-        className="relative flex-1 max-w-2xl mx-6 h-5 bg-[#0C0B09] border border-[#F3EDE2]/12 overflow-visible flex items-center cursor-ew-resize"
+        className="relative flex-1 max-w-2xl mx-6 h-5 bg-[#0F0C11] border border-[#F4EFE6]/14 overflow-visible flex items-center cursor-ew-resize"
         title="Cliquez sur un plan ou glissez la tête de lecture"
       >
         {/* Ruler Ticks */}
@@ -116,16 +107,15 @@ const TimelineScrubber = ({ activeSection }) => {
           {Array.from({ length: 29 }).map((_, i) => (
             <span
               key={i}
-              className={`w-[1px] bg-[#F3EDE2] ${i % 4 === 0 ? 'h-full' : 'h-1.5'} self-start`}
+              className={`w-[1px] bg-[#F4EFE6] ${i % 4 === 0 ? 'h-full' : 'h-1.5'} self-start`}
             />
           ))}
         </div>
 
-        {/* Labeled Sequence Clips */}
+        {/* 5-Palette Colored Sequence Clips */}
         <div className="absolute inset-y-0.5 left-0.5 right-0.5 flex gap-0.5">
           {TIMELINE_CHAPTERS.map((chapter) => {
             const isActive = activeSection === chapter.id;
-            const tone = CHAPTER_PALETTE[chapter.id] || chapter.color;
             return (
               <button
                 key={chapter.id}
@@ -133,15 +123,15 @@ const TimelineScrubber = ({ activeSection }) => {
                 onClick={(e) => jumpToSection(e, chapter.id)}
                 style={{
                   width: `${chapter.width}%`,
-                  backgroundColor: isActive ? `${tone}38` : `${tone}14`,
-                  borderColor: isActive ? tone : `${tone}35`,
+                  backgroundColor: isActive ? `${chapter.color}55` : `${chapter.color}24`,
+                  borderColor: isActive ? chapter.color : `${chapter.color}60`,
                 }}
                 className="h-full border flex items-center justify-center px-1.5 overflow-hidden transition-all duration-200 hover:brightness-125 cursor-pointer"
                 title={`Aller à : ${chapter.title}`}
               >
                 <span
                   className={`text-[8.5px] tracking-[0.14em] font-semibold truncate transition-colors ${
-                    isActive ? 'text-[#F3EDE2]' : 'text-[#F3EDE2]/55'
+                    isActive ? 'text-[#F4EFE6]' : 'text-[#F4EFE6]/70'
                   }`}
                 >
                   {chapter.label}
@@ -154,16 +144,19 @@ const TimelineScrubber = ({ activeSection }) => {
         {/* Hover Ghost Readout */}
         {hoverInfo && !isDragging && (
           <div
-            className="absolute top-0 bottom-0 w-[1px] bg-[#F3EDE2]/50 pointer-events-none z-10"
+            className="absolute top-0 bottom-0 w-[1px] bg-[#73D2DE]/70 pointer-events-none z-10"
             style={{ left: `${hoverInfo.pct}%` }}
           >
-            <div className="absolute top-6 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-[#070605] border border-[#FF3B1F]/50 text-[9px] text-[#F3EDE2] whitespace-nowrap shadow-xl">
+            <div
+              className="absolute top-6 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-[#080709] border text-[9px] text-[#F4EFE6] whitespace-nowrap shadow-xl"
+              style={{ borderColor: hoverInfo.chapter.color }}
+            >
               {hoverInfo.chapter.title}
             </div>
           </div>
         )}
 
-        {/* Vermilion Playhead Needle */}
+        {/* Scarlet Fire Playhead Needle */}
         <div
           className={`absolute -top-0.5 -bottom-0.5 w-[2px] bg-[#FF3B1F] shadow-[0_0_10px_#FF3B1F] z-20 pointer-events-none ${
             isDragging ? '' : 'transition-[left] duration-75'
@@ -174,10 +167,10 @@ const TimelineScrubber = ({ activeSection }) => {
         </div>
       </div>
 
-      {/* Right: Live Cinema Timecode */}
+      {/* Right: Frosted Blue Live Timecode */}
       <div className="flex items-center gap-2 shrink-0">
-        <span className="text-[#FF3B1F]">TC</span>
-        <span className="text-[#F3EDE2] font-semibold tracking-[0.14em] text-[11px] tabular-nums">
+        <span className="text-[#FFBC42] font-bold">TC</span>
+        <span className="text-[#73D2DE] font-semibold tracking-[0.14em] text-[11px] tabular-nums">
           {timecode}
         </span>
       </div>

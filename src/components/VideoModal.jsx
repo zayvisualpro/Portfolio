@@ -61,23 +61,24 @@ const VideoModal = ({ project, onClose, onSelectProject }) => {
       aria-label={`Lecture de ${project.title}`}
     >
       <div
-        className="w-full max-w-6xl max-h-[92vh] bg-[#0C0B09] border border-[#F3EDE2]/20 shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col animate-modal-in"
+        className="w-full max-w-6xl max-h-[92vh] bg-[#100D11] border border-[#F4EFE6]/20 shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="w-full h-1 palette-bar" aria-hidden="true" />
         {/* Top Cinema Monitor HUD */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-[#F3EDE2]/12 bg-[#070605] flex items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-[#F4EFE6]/12 bg-[#080709] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 font-mono text-[11px]">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FF3B1F] text-[#070605] font-bold shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FF3B1F] text-[#080709] font-bold shrink-0">
               <Film className="w-3.5 h-3.5" />
               <span>{project.code}</span>
             </span>
-            <span className="text-[#F3EDE2]/55 hidden sm:inline">{project.fps}</span>
-            <span className="text-[#F3EDE2]/20 hidden sm:inline">/</span>
-            <span className="text-[#E5C185] hidden md:inline">
+            <span className="text-[#73D2DE] hidden sm:inline">{project.fps}</span>
+            <span className="text-[#F4EFE6]/20 hidden sm:inline">/</span>
+            <span className="text-[#FFBC42] hidden md:inline">
               {project.isShort ? '9:16 VERTICAL' : '16:9 CINEMA'}
             </span>
-            <span className="text-[#F3EDE2]/20 hidden md:inline">/</span>
-            <span className="text-[#F3EDE2] truncate font-sans font-medium text-xs">
+            <span className="text-[#F4EFE6]/20 hidden md:inline">/</span>
+            <span className="text-[#F4EFE6] truncate font-sans font-medium text-xs">
               {project.shortTitle}
             </span>
           </div>
@@ -174,12 +175,12 @@ const VideoModal = ({ project, onClose, onSelectProject }) => {
               </p>
 
               {/* Recruiter Value Highlight */}
-              <div className="p-4 border-l-2 border-[#FF3B1F] bg-[#FF3B1F]/[0.07]">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF3B1F] font-bold mb-1.5">
+              <div className="p-4 border-l-2 border-[#FFBC42] bg-[#8F2D56]/20">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFBC42] font-bold mb-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Intérêt pour votre équipe</span>
                 </div>
-                <p className="text-xs text-[#F3EDE2]/88 leading-relaxed font-light">
+                <p className="text-xs text-[#F4EFE6]/90 leading-relaxed font-light">
                   {project.recruiterImpact}
                 </p>
               </div>
@@ -204,8 +205,8 @@ const VideoModal = ({ project, onClose, onSelectProject }) => {
                         key={tool}
                         className={`text-[10px] font-mono font-bold px-2.5 py-1 border ${
                           tool === 'After Effects'
-                            ? 'bg-[#CF96FD]/12 border-[#CF96FD]/40 text-[#E5C3FF]'
-                            : 'bg-[#9999FF]/12 border-[#9999FF]/40 text-[#C8C8FF]'
+                            ? 'bg-[#8F2D56]/35 border-[#8F2D56] text-[#FFBC42]'
+                            : 'bg-[#218380]/30 border-[#218380] text-[#73D2DE]'
                         }`}
                       >
                         {tool}

@@ -18,12 +18,20 @@ export const PROFILE = {
   availability: 'Disponible pour entretiens dès maintenant',
 };
 
+export const PALETTE = {
+  gold: '#FFBC42',    // Sunflower Gold
+  berry: '#8F2D56',   // Vintage Berry
+  scarlet: '#FF3B1F', // Scarlet Fire
+  teal: '#218380',    // Teal
+  frosted: '#73D2DE', // Frosted Blue
+};
+
 export const TIMELINE_CHAPTERS = [
-  { id: 'home', code: 'V1', label: '01_INTRO', title: 'Accueil', color: '#E03A3A', start: 0, width: 18 },
-  { id: 'projects', code: 'V2', label: '02_REEL', title: 'Projets & Showreel', color: '#A855F7', start: 18, width: 27 },
-  { id: 'about', code: 'V3', label: '03_PROFIL', title: 'Alternance & Profil', color: '#6366F1', start: 45, width: 24 },
-  { id: 'skills', code: 'V4', label: '04_STACK', title: 'Compétences', color: '#F59E0B', start: 69, width: 17 },
-  { id: 'contact', code: 'A1', label: '05_CONTACT', title: 'Recrutement', color: '#10B981', start: 86, width: 14 },
+  { id: 'home', code: 'V1', label: '01_INTRO', title: 'Accueil', color: '#FF3B1F', start: 0, width: 18 },
+  { id: 'projects', code: 'V2', label: '02_REEL', title: 'Projets & Showreel', color: '#FFBC42', start: 18, width: 27 },
+  { id: 'about', code: 'V3', label: '03_PROFIL', title: 'Alternance & Profil', color: '#8F2D56', start: 45, width: 24 },
+  { id: 'skills', code: 'V4', label: '04_LABO', title: 'Labo & Outils', color: '#218380', start: 69, width: 17 },
+  { id: 'contact', code: 'A1', label: '05_CONTACT', title: 'Recrutement', color: '#73D2DE', start: 86, width: 14 },
 ];
 
 export const PROJECTS_DATA = [
@@ -164,7 +172,7 @@ export const PROJECTS_DATA = [
 export const RECRUITER_PILLARS = [
   {
     number: '01',
-    accent: '#CF96FD',
+    accent: '#FF3B1F',
     title: 'Double maîtrise Adobe',
     subtitle: 'After Effects en outil N°1 + Premiere Pro',
     description:
@@ -172,7 +180,7 @@ export const RECRUITER_PILLARS = [
   },
   {
     number: '02',
-    accent: '#E03A3A',
+    accent: '#FFBC42',
     title: 'Déjà confronté au réel',
     subtitle: 'Auto-entrepreneur depuis 2025',
     description:
@@ -180,7 +188,7 @@ export const RECRUITER_PILLARS = [
   },
   {
     number: '03',
-    accent: '#6366F1',
+    accent: '#8F2D56',
     title: 'Esprit créatif & logique',
     subtitle: 'BTS Audiovisuel + Licence Maths & Info',
     description:
@@ -188,7 +196,7 @@ export const RECRUITER_PILLARS = [
   },
   {
     number: '04',
-    accent: '#10B981',
+    accent: '#218380',
     title: 'Présence forte en studio',
     subtitle: '3 jours / semaine en entreprise',
     description:
@@ -262,26 +270,31 @@ export const EXPERIENCE_DATA = [
 export const PIPELINE_STEPS = [
   {
     step: '01',
+    color: '#FFBC42',
     title: 'Dérushage & Structure',
     desc: 'Organisation rigoureuse des rushs, sélection des meilleures prises, création de proxies fluides et découpage narratif.',
   },
   {
     step: '02',
+    color: '#8F2D56',
     title: 'Montage & Rythme',
     desc: 'Montage cut, multicam et storytelling calibré pour la rétention : chaque coupe sert le propos et maintient l’attention.',
   },
   {
     step: '03',
+    color: '#FF3B1F',
     title: 'Motion Design & Habillage',
     desc: 'Animations vectorielles 2D/3D, typographie cinétique, tracking et compositing sur-mesure dans After Effects.',
   },
   {
     step: '04',
+    color: '#218380',
     title: 'Étalonnage & Sound Design',
     desc: 'Harmonisation colorimétrique cinéma, nettoyage vocal, mixage équilibré et habillage sonore immersif.',
   },
   {
     step: '05',
+    color: '#73D2DE',
     title: 'Livraison Multi-Formats',
     desc: 'Exports propres et optimisés pour chaque canal de diffusion : 16:9 YouTube/Broadcast et 9:16 Reels/Shorts/TikTok.',
   },

@@ -78,14 +78,14 @@ function App() {
         <Contact onOpenCv={() => setCvModalOpen(true)} />
       </main>
 
-      {/* Monumental Editorial Footer */}
-      <footer className="border-t border-[#F3EDE2]/15 bg-[#050403] pt-14 pb-10 overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-          {/* Oversized Archival Wordmark */}
-          <div className="pb-10 mb-8 border-b border-[#F3EDE2]/12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="font-display font-extrabold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] text-[#F3EDE2]/90 leading-none">
+      {/* Monumental Editorial Footer with 5-Color SMPTE Calibration Crown */}
+      <footer className="bg-[#060507] overflow-hidden">
+        <div className="w-full h-1.5 palette-bar" aria-hidden="true" />
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 pt-14 pb-10">
+          <div className="pb-10 mb-8 border-b border-[#F4EFE6]/12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="font-display font-extrabold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] text-[#F4EFE6]/92 leading-none">
               {PROFILE.fullName}{' '}
-              <span className="font-serif italic font-normal text-[#FF3B1F]">
+              <span className="font-serif italic font-normal text-[#FFBC42]">
                 &apos;26
               </span>
             </div>
@@ -95,24 +95,24 @@ function App() {
                 type="button"
                 data-cursor="play"
                 onClick={openShowreel}
-                className="inline-flex items-center gap-1.5 text-[#FF3B1F] hover:text-[#F3EDE2] font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#FF3B1F] hover:text-[#FFBC42] font-bold transition-colors cursor-pointer"
               >
                 <Play className="w-3 h-3 fill-current" />
                 <span>Showreel</span>
               </button>
-              <span className="text-[#F3EDE2]/20">/</span>
+              <span className="text-[#F4EFE6]/20">/</span>
               <a
                 href={PROFILE.cvUrl}
                 download="CV_Antony_Raimbault.pdf"
-                className="inline-flex items-center gap-1.5 text-[#F3EDE2]/75 hover:text-[#F3EDE2] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#73D2DE] hover:text-[#FFBC42] transition-colors"
               >
                 <Download className="w-3 h-3" />
                 <span>CV PDF</span>
               </a>
-              <span className="text-[#F3EDE2]/20">/</span>
+              <span className="text-[#F4EFE6]/20">/</span>
               <a
                 href="#home"
-                className="inline-flex items-center gap-1 text-[#F3EDE2]/75 hover:text-[#FF3B1F] transition-colors"
+                className="inline-flex items-center gap-1 text-[#F4EFE6]/75 hover:text-[#FF3B1F] transition-colors"
               >
                 <span>Haut</span>
                 <ArrowUp className="w-3.5 h-3.5" />
@@ -120,11 +120,11 @@ function App() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F3EDE2]/40">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45">
             <span>
               © {new Date().getFullYear()} {PROFILE.fullName} — BTS AUDIOVISUEL PARIS&apos;COM SUP
             </span>
-            <span>MONTAGE &amp; POST-PRODUCTION • ALTERNANCE 2J / 3J</span>
+            <span className="text-[#73D2DE]/70">MONTAGE &amp; POST-PRODUCTION • ALTERNANCE 2J / 3J</span>
           </div>
         </div>
       </footer>

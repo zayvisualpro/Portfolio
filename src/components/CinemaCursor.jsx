@@ -122,14 +122,14 @@ const CinemaCursor = () => {
           isHidden
             ? 'opacity-0 w-6 h-6 -ml-3 -mt-3'
             : cursorVariant === 'play'
-              ? 'opacity-100 w-24 h-24 -ml-12 -mt-12 bg-[#FF3B1F] text-[#070605] border border-[#FF3B1F] shadow-[0_0_40px_rgba(255,59,31,0.55)]'
+              ? 'opacity-100 w-24 h-24 -ml-12 -mt-12 bg-[#FF3B1F] text-[#080709] border border-[#FFBC42] shadow-[0_0_40px_rgba(255,59,31,0.55)]'
               : cursorVariant === 'drag'
-                ? 'opacity-100 w-24 h-24 -ml-12 -mt-12 bg-[#F2ECE1] text-[#070605] border border-[#070605]/20 shadow-2xl'
+                ? 'opacity-100 w-24 h-24 -ml-12 -mt-12 bg-[#FFBC42] text-[#080709] border border-[#080709]/25 shadow-2xl'
                 : cursorLabel
-                  ? 'opacity-100 w-20 h-20 -ml-10 -mt-10 bg-[#F2ECE1] text-[#070605] border border-[#070605]/20 shadow-xl'
+                  ? 'opacity-100 w-20 h-20 -ml-10 -mt-10 bg-[#73D2DE] text-[#080709] border border-[#080709]/20 shadow-xl'
                   : cursorVariant === 'action'
-                    ? 'opacity-100 w-11 h-11 -ml-[22px] -mt-[22px] border border-[#FF3B1F] bg-[#FF3B1F]/10'
-                    : 'opacity-85 w-8 h-8 -ml-4 -mt-4 border border-[#F3EDE2]/55 mix-blend-difference'
+                    ? 'opacity-100 w-11 h-11 -ml-[22px] -mt-[22px] border border-[#FFBC42] bg-[#FFBC42]/12'
+                    : 'opacity-85 w-8 h-8 -ml-4 -mt-4 border border-[#73D2DE]/65 mix-blend-difference'
         }`}
       >
         {cursorLabel && (

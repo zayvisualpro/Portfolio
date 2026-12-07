@@ -29,20 +29,21 @@ const CvModal = ({ isOpen, onClose }) => {
       aria-label="Aperçu du CV d'Antony Raimbault"
     >
       <div
-        className="w-full max-w-4xl h-[90vh] bg-[#0C0B09] border border-[#F3EDE2]/20 shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col animate-modal-in"
+        className="w-full max-w-4xl h-[90vh] bg-[#100D11] border border-[#F4EFE6]/20 shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="w-full h-1 palette-bar" aria-hidden="true" />
         {/* Top Toolbar */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-[#F3EDE2]/12 bg-[#070605] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-[#F4EFE6]/12 bg-[#080709] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="inline-flex items-center justify-center w-8 h-8 bg-[#FF3B1F] text-[#070605] shrink-0">
+            <span className="inline-flex items-center justify-center w-8 h-8 bg-[#FFBC42] text-[#080709] shrink-0">
               <FileText className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-xs font-bold text-[#F3EDE2] truncate">
+              <p className="font-mono text-xs font-bold text-[#F4EFE6] truncate">
                 CV_Antony_Raimbault.pdf
               </p>
-              <p className="text-[10px] font-mono text-[#F3EDE2]/45 truncate">
+              <p className="text-[10px] font-mono text-[#73D2DE] truncate">
                 BTS Audiovisuel • Paris&apos;Com Sup • 2j École / 3j Entreprise
               </p>
             </div>
